@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { money, pricing, site } from "@/config/site";
 import { vettingSteps } from "@/config/tasking";
-import { ArrowRight, Mail, Send } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, Send } from "lucide-react";
 import { TaskingBackdrop } from "@/components/TaskingBackdrop";
 import { SimulatorComingSoon } from "@/components/SimulatorComingSoon";
 import { PathNav } from "@/components/PathNav";
@@ -22,6 +22,7 @@ export default function Home() {
         description="Learn how to do AI tasks with live guidance over a voice call. If your platform allows it, you can choose to share your screen so we can walk you through the steps.">
         <div className="flex flex-wrap items-center gap-3">
           <a href={site.telegram.hub} className="mm-hero-primary"><Send className="h-4 w-4" aria-hidden="true" /> Chat on Telegram</a>
+          <a href={site.whatsapp.hub} className="mm-hero-telegram"><MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat on WhatsApp</a>
           <a href={`mailto:${site.email.hello}`} className="mm-hero-telegram"><Mail className="h-4 w-4" aria-hidden="true" /> Email us</a>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-[#e8f0e4]">
@@ -67,6 +68,7 @@ export default function Home() {
       <Section id="contact" tone="tint" eyebrow="Direct contact" title="Reach the Middlemen team">
         <div className="flex flex-wrap gap-3">
           <a href={site.telegram.hub} className="btn-accent inline-flex items-center gap-2"><Send className="h-4 w-4" aria-hidden="true" /> Chat on Telegram</a>
+          <a href={site.whatsapp.hub} className="mm-header-contact"><MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat on WhatsApp</a>
           <a href={`mailto:${site.email.hello}`} className="mm-header-contact"><Mail className="h-4 w-4" aria-hidden="true" /> {site.email.hello}</a>
         </div>
       </Section>

@@ -26,6 +26,7 @@ export const site = {
   jurisdiction: "United Kingdom",
   lastUpdated: "28 September 2026",
   trustLine: "No account handover or login details.",
+  whatsapp: { hub: "https://wa.me/447446373886" },
   telegram: {
     hub: "https://t.me/MiddlemenHub",
     handle: "@MiddlemenHub",

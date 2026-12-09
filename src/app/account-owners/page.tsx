@@ -37,7 +37,10 @@ export default function AccountOwners() {
               ))}
             </div>
             <p className="mm-service-note">Voice coaching with optional screen sharing where your platform permits it. You stay in control and do the work yourself.</p>
-            <a className="mm-hero-primary mt-5 inline-flex" href={site.telegram.hub}>Ask about a coaching session on Telegram</a>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a className="mm-hero-primary" href={site.telegram.hub}>Ask about a coaching session on Telegram</a>
+              <a className="mm-hero-telegram" href={site.whatsapp.hub}>Ask about coaching on WhatsApp</a>
+            </div>
           </div>
           <Image className="mm-coach-character" src="/images/middlemen-3d-coach.webp"
             width={760} height={1140} unoptimized

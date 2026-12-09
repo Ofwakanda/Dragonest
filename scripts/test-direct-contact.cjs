@@ -18,7 +18,7 @@ const pages = {
     const result = await request(page);
     assert.equal(result.status, 200, page);
     const html = await result.text();
-    for (const value of ['href="https://t.me/MiddlemenHub"', 'href="mailto:Middlemenai01@gmail.com"', ...required]) {
+    for (const value of ['href="https://t.me/MiddlemenHub"', 'href="https://wa.me/447446373886"', 'Chat on WhatsApp', 'href="mailto:Middlemenai01@gmail.com"', ...required]) {
       assert(html.includes(value), page + ' missing ' + value);
     }
     assert(/<html[^>]+class="dark"/.test(html), page + ' does not default to the new navy palette');
@@ -37,6 +37,7 @@ const pages = {
     }
     if (page === '/account-owners') {
       assert(!html.includes('$150<!-- --> USD'), 'old coaching price still present');
+      assert(/href="https:\/\/wa\.me\/447446373886"[^>]*>Ask about coaching on WhatsApp<\/a>/.test(html), 'coaching link opens the right WhatsApp chat');
       assert(/href="https:\/\/t\.me\/MiddlemenHub"[^>]*>Get Outlier and other signup help on Telegram<\/a>/.test(html), 'signup help goes straight to Middlemen Telegram');
     }
     if (page === '/training') {

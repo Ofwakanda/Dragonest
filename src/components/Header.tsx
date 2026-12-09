@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Mail, Menu, X, Send } from "lucide-react";
+import { Mail, Menu, MessageCircle, X, Send } from "lucide-react";
 import { nav, site } from "@/config/site";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSelector } from "./LanguageSelector";
@@ -99,6 +99,9 @@ export function Header() {
           <li className="mt-3 grid gap-2 pb-3 border-t border-line pt-3">
             <a href={site.telegram.hub} className="mm-header-telegram justify-center">
               <Send className="h-4 w-4" aria-hidden="true" /> Chat on Telegram
+            </a>
+            <a href={site.whatsapp.hub} className="mm-header-contact justify-center">
+              <MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat on WhatsApp
             </a>
             <a href={`mailto:${site.email.hello}`} className="mm-header-contact justify-center">
               <Mail className="h-4 w-4" aria-hidden="true" /> Email Middlemen

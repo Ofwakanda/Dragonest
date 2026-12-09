@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Send } from "lucide-react";
+import { MessageCircle, Send } from "lucide-react";
 import { legalDocs, nav, site } from "@/config/site";
 import { Logo } from "./Logo";
 import { CookieSettingsButton } from "./CookieConsent";
@@ -51,6 +51,11 @@ export function Footer() {
                 <Send className="h-3.5 w-3.5 text-[#24A1DE]" /> Chat on Telegram
               </a>
               <span className="text-xs text-muted block ml-5">No intake form required</span>
+            </li>
+            <li>
+              <a className="link flex items-center gap-1.5 text-ink" href={site.whatsapp.hub}>
+                <MessageCircle aria-hidden="true" className="h-3.5 w-3.5" /> Chat on WhatsApp
+              </a>
             </li>
             <li><a className="link" href={`mailto:${site.email.hello}`}>{site.email.hello}</a></li>
             <li><a className="link" href={`mailto:${site.email.access}`}>Accessibility requests</a></li>
