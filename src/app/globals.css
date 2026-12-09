@@ -278,3 +278,11 @@ body {
 }
 .mm-work-photo figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .8rem;padding:.75rem 1rem;color:#eef3e8;font-size:.875rem;border-top:1px solid #51644e}
 .mm-work-photo figcaption span {color:#bac9b7}
+
+/* Show tasking photos as real page content, including on narrow screens. */
+.mm-tasking-photo { display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:cover; }
+.mm-landing-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,4.5rem); }
+.mm-landing-title { max-width:13ch; font-size:clamp(2.45rem,5.3vw,5.1rem); }
+@media(max-width:870px) {
+  .mm-landing-grid { grid-template-columns:minmax(0,1fr); padding-block:2rem 2.5rem; }
+}

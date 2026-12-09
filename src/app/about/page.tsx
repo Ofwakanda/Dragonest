@@ -1,28 +1,38 @@
 import Link from "next/link";
 import { FinalCta, PageHero, Section } from "@/components/ui";
-import { site } from "@/config/site";
+import { TaskingPhoto } from "@/components/TaskingPhoto";
+import { photos, site } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "About Middlemen",
-  description: "AI task support with accessible ways to participate.",
+  title: "About Middlemen | Disability-inclusive AI tasking",
+  description: "Why Middlemen puts disabled and neurodivergent reviewers at the centre of AI tasking and checks what platforms allow before work starts.",
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About Middlemen" title="Support for AI tasks"
-        subhead="Middlemen helps with AI tasks where the work and the platform allow it." />
-      <Section id="how-we-work" title="Keep control of your account">
-        <p className="max-w-3xl text-muted">We explain what help we can provide before any work begins. We don’t take over personal accounts or ask for login details.</p>
-        <Link href="/catalogue" className="link mt-4 inline-block">Explore AI services</Link>
+      <PageHero eyebrow="About Middlemen" title="Making room for disabled reviewers in AI tasking"
+        subhead="Middlemen exists to make AI review work easier to access. We focus on what people can do well and what they need to do it."
+        media={<TaskingPhoto {...photos.homeHero} priority caption="AI review at a wheelchair-accessible workstation." />}>
+        <Link href="/accessibility" className="btn-accent">Accessibility and accommodations</Link>
+      </PageHero>
+      <Section id="mission" title="What this looks like in practice">
+        <div className="grid items-center gap-8 lg:grid-cols-2">
+          <div className="space-y-4 text-muted">
+            <p>Checking an answer for accuracy or catching a mislabeled image is skilled work. Having to use a mouse, learn from uncaptioned videos, or rush through instructions shouldn’t be the measure of that skill.</p>
+            <p>We ask what makes a task usable and what the platform can support: keyboard access, written instructions, captions, or pacing. People can ask without sharing a diagnosis.</p>
+            <Link href="/taskers" className="link inline-block">See what taskers do</Link>
+          </div>
+          <TaskingPhoto {...photos.accessTools} caption="A reviewer at work with alternative input tools." />
+        </div>
       </Section>
-      <Section id="access" tone="tint" title="Make it easier to participate">
-        <p className="max-w-3xl text-muted">Disabled and neurodivergent reviewers bring expertise to the work. Tell us what would make a task or instruction usable for you. You don’t need to disclose a diagnosis.</p>
-        <Link href="/accessibility" className="link mt-4 inline-block">Accessibility and accommodations</Link>
+      <Section id="vetting" tone="tint" title="What we do when a client asks for help">
+        <p className="max-w-3xl text-muted">Our team vets the request against the platform’s rules and asks the platform for written clarification if needed. We explain what’s permitted and how to proceed, if there’s an approved way for a reviewer to join. No personal login or assessment is handed over.</p>
+        <Link href="/account-owners" className="link mt-4 inline-block">See the vetting process</Link>
       </Section>
-      <FinalCta title="Talk to Middlemen" body="Reach us directly by Telegram or email." primary={{ href: site.telegram.hub, label: "Chat on Telegram" }} secondary={{ href: `mailto:${site.email.hello}`, label: "Email Middlemen" }} />
+      <FinalCta title="Contact Middlemen" body="Speak to the team directly." primary={{ href: site.telegram.hub, label: "Chat on Telegram" }} secondary={{ href: `mailto:${site.email.hello}`, label: "Email Middlemen" }} />
     </>
   );
 }

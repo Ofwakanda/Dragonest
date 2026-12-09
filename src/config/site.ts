@@ -13,7 +13,7 @@ export const site = {
   tagline: "",
   url: "https://www.middlemen.ai",
   description:
-    "Middlemen helps with AI tasks where the platform permits it. No account handover or login details required.",
+    "Disability-inclusive AI tasking. Middlemen checks what your platform allows before any work starts.",
   email: {
     hello: helpEmail,
     support: helpEmail,
@@ -50,11 +50,12 @@ export const pricing = {
 } as const;
 
 export const nav = [
+  { href: "/account-owners", label: "Account owners" },
   { href: "/taskers", label: "Taskers" },
+  { href: "/about", label: "About" },
   { href: "/catalogue", label: "Catalogue" },
   { href: "/pricing", label: "Pricing" },
   { href: "/trust-safety", label: "Trust & safety" },
-  { href: "/about", label: "About" },
 ] as const;
 
 export const legalDocs = [
@@ -73,6 +74,10 @@ export type PhotoSlot = { src?: string; alt?: string; credit?: string };
 
 /** Photo slot mappings. */
 export const photos = {
+  reviewDesk: {
+    src: "/images/middlemen-task-review.webp",
+    alt: "A reviewer wearing headphones compares information across two screens.",
+  },
   homeHero: {
     src: "/images/middlemen-review-workspace.webp",
     alt: "A reviewer using a wheelchair compares material on a monitor at a desk.",
