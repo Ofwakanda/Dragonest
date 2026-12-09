@@ -7,8 +7,8 @@ import { vettingSteps } from "@/config/tasking";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Live AI Task Guidance for Account Owners",
-  description: "Get live AI task guidance over a voice call, with optional screen sharing where allowed. You stay in control and do the work yourself.",
+  title: "Live AI Task Coaching | One-to-One Generalist Help",
+  description: "Get live one-to-one AI task coaching for a generalist project. Review instructions, practice an allowed example, and get a checklist. Sessions from $59 USD.",
   path: "/account-owners",
 });
 
@@ -23,18 +23,30 @@ export default function AccountOwners() {
         </div>
       </TaskingBackdrop>
       <PathNav audience="owners" />
-      <Section id="coaching-pricing" eyebrow="One-to-one live coaching" title="Live coaching pricing">
-        <div className="card max-w-2xl">
-          <p className="text-4xl font-bold text-ink">{money(pricing.liveCoaching.price)} USD</p>
-          <p className="mt-2 font-semibold">{pricing.liveCoaching.minutes} minutes for one project</p>
-          <p className="mt-3 text-muted">Work through your questions with a guide over a voice call. Screen sharing is optional and only used when the platform permits it. If you have more than one project, tell us which one you want to focus on.</p>
-          <a className="btn-accent mt-5 inline-flex" href={site.telegram.hub}>Ask about a coaching session on Telegram</a>
+      <Section id="coaching-pricing" eyebrow="One-to-one live coaching" title="Generalist AI task coaching"
+        intro="Pick one project. We’ll talk through the guidelines, practice with an allowed example, and leave you with a short checklist.">
+        <div className="mm-service-photo mm-service-coaching">
+          <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
+            {pricing.liveCoaching.map(({ minutes, price }) => (
+              <div key={minutes} className="mm-offer-panel">
+                <p className="text-3xl font-bold">{money(price)} USD</p>
+                <p className="mt-2 font-semibold">{minutes} minutes for one project</p>
+              </div>
+            ))}
+          </div>
+          <p className="mm-service-note">Voice coaching with optional screen sharing where your platform permits it. You stay in control and do the work yourself.</p>
+          <a className="mm-hero-primary mt-5 inline-flex" href={site.telegram.hub}>Ask about a coaching session on Telegram</a>
         </div>
       </Section>
       <Section id="signup-help" tone="tint" eyebrow="New to AI tasking?" title="No AI tasking account? Get help applying today."
-        intro="Message Middlemen for signup guidance on Outlier or another AI tasking platform. We’ll point you to the official signup page and talk you through what to expect.">
-        <p className="max-w-3xl text-muted">You create and verify your own account. The platform decides whether to accept you. Don’t send passwords, one-time codes or identity documents in chat.</p>
-        <a className="btn-accent mt-5 inline-flex" href={site.telegram.hub}>Get Outlier and other signup help on Telegram</a>
+        intro="Message Middlemen for signup guidance on Outlier or another AI tasking platform.">
+        <div className="mm-service-photo mm-service-signup">
+          <div className="max-w-lg">
+            <p>We’ll point you to the official signup page and explain what to expect. You create and verify your own account. The platform decides whether to accept you.</p>
+            <p className="mt-3">Don’t send passwords, one-time codes or identity documents in chat.</p>
+            <a className="mm-hero-primary mt-5 inline-flex" href={site.telegram.hub}>Get Outlier and other signup help on Telegram</a>
+          </div>
+        </div>
       </Section>
       <Section id="vetting" title="How we vet a request">
         <Steps steps={vettingSteps.map(({ title, body }) => ({ title, body }))} />

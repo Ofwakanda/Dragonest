@@ -68,6 +68,9 @@ export default function AiTeamsPage() {
       </Section>
       <Section id="pilots" tone="tint" eyebrow="Pilots & pricing" title="Test a small batch before you scale"
         intro="We quote in USD once we understand the task and review requirements. There’s no obligation to continue after a pilot.">
+        <div className="mm-service-photo mm-service-pilot mb-5">
+          <p className="max-w-md"><strong>Bring one task and a small sample.</strong> We’ll agree what counts as a pass before we review the batch.</p>
+        </div>
         <Steps steps={[
           { title: "Paid pilot", body: "One agreed sample, a shared definition of quality, and a scorecard you can use to decide what’s next." },
           { title: "Defined project", body: "Set the batch size, turnaround, review coverage and acceptance criteria in writing before work starts." },

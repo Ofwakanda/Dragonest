@@ -351,3 +351,23 @@ body {
 /* Leave the section heading clear of the sticky site header when following a shortcut. */
 main section[id] {scroll-margin-top:4.75rem;}
 .mm-path-nav a:focus-visible { outline-offset:3px; }
+
+.mm-service-photo {
+  border-radius:1rem; border:1px solid #45564a; min-height:13rem;
+  padding:clamp(1.25rem,4vw,3rem); color:#f0f7f0; background-color:#132219;
+  background-image:linear-gradient(90deg,#0d1912 4%,rgba(13,25,18,.92) 42%,rgba(13,25,18,.58) 68%,rgba(13,25,18,.18)),var(--mm-service-image);
+  background-size:cover; background-position:65% center; display:grid; align-content:end;
+}
+.mm-service-coaching {--mm-service-image:url("/images/middlemen-live-coaching.webp"); min-height:19rem;}
+.mm-service-signup {--mm-service-image:url("/images/middlemen-first-application.webp");}
+.mm-service-pilot {--mm-service-image:url("/images/middlemen-team-pilot.webp"); min-height:12rem;}
+.mm-offer-panel {border:1px solid #718575; border-radius:.8rem; padding:1rem 1.25rem; background:#14241b;}
+.mm-service-note {margin-top:1rem; max-width:37rem; color:#dfecdf;}
+.mm-service-photo a {justify-self:start;}
+@media(max-width:600px) {
+  .mm-service-photo {
+    padding-top:5rem;
+    background-image:linear-gradient(180deg,rgba(13,25,18,.21),rgba(13,25,18,.87) 32%,#0d1912 72%),var(--mm-service-image);
+    background-position:68% top;
+  }
+}
