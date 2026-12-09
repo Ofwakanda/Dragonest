@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { site } from "@/config/site";
 import { 
   ShieldCheck, 
   Activity, 
@@ -147,7 +148,7 @@ export function AccountHealthTelemetry() {
               className="btn-accent text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 !py-2.5 !px-4 shadow-sm"
             >
               <Headphones className="h-4 w-4" />
-              Contact Us (24/7 Desk)
+              Contact Us
             </button>
             <Link
               href="/about#contact"
@@ -319,7 +320,7 @@ export function AccountHealthTelemetry() {
 
               {/* Telegram Hub Channel */}
               <a
-                href="https://t.me/MiddlemenHub"
+                href={site.telegram.hub}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 flex items-center justify-between rounded-lg border-2 border-[#24A1DE]/40 bg-[#24A1DE]/10 p-2.5 hover:border-[#24A1DE] hover:bg-[#24A1DE]/20 transition-all group"
@@ -331,10 +332,10 @@ export function AccountHealthTelemetry() {
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="font-bold text-ink text-xs group-hover:text-accent-ink transition-colors font-mono">
-                        24/7 Telegram Contact : t.me/MiddlemenHub
+                        Telegram · {site.telegram.handle}
                       </span>
                       <span className="rounded bg-[#24A1DE]/25 text-[#24A1DE] dark:text-[#64B5F6] text-[9px] font-mono px-1 py-0.2 font-bold">
-                        Live 24/7
+                        Direct message
                       </span>
                     </div>
                     <span className="text-[10px] text-muted font-mono block">Chat with live admins &bull; Free account audit</span>
@@ -348,7 +349,7 @@ export function AccountHealthTelemetry() {
               {/* Direct Channels */}
               <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs font-mono">
                 <a 
-                  href="https://middlemen.online/account-owners#how-it-works"
+                  href="/catalogue"
                   className="rounded-lg border border-line bg-bg p-2.5 hover:border-accent hover:bg-surface-2 transition-colors block"
                 >
                   <span className="text-[10px] text-muted flex items-center gap-1">
@@ -359,13 +360,13 @@ export function AccountHealthTelemetry() {
                 </a>
 
                 <a 
-                  href="mailto:support@middlemen.ai"
+                  href={`mailto:${site.email.support}`}
                   className="rounded-lg border border-line bg-bg p-2.5 hover:border-accent hover:bg-surface-2 transition-colors block"
                 >
                   <span className="text-[10px] text-muted flex items-center gap-1">
                     <Mail className="h-3 w-3 text-accent" /> Operations Desk
                   </span>
-                  <span className="font-bold text-ink text-xs block mt-0.5">support@middlemen.ai</span>
+                  <span className="font-bold text-ink text-xs block mt-0.5">{site.email.support}</span>
                   <span className="text-[9px] text-muted">under 15 min response</span>
                 </a>
               </div>
@@ -428,7 +429,7 @@ export function AccountHealthTelemetry() {
                 className="w-full rounded-lg border-2 border-line bg-bg p-2 text-center text-xs font-mono font-bold text-ink hover:border-accent hover:bg-surface-2 transition-all flex items-center justify-center gap-2"
               >
                 <Headphones className="h-4 w-4 text-accent" />
-                Launch 24/7 Live Support Panel
+                Open contact options
               </button>
             </div>
           </div>

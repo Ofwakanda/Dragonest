@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Middlemen Aperture mark</title>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="#10130F"/>
+  <path fill="#C8FF2E" fill-rule="evenodd" d="M9 19 20 8h15l-6 7H22l-6 6v19l-7 7V19Zm46 26L44 56H29l6-7h7l6-6V24l7-7v28ZM21 29l10-10h15v17L33 49 21 37v-8Zm3 4 4-4 4 4 8-8 4 4-12 12-8-8Z"/>
+</svg>

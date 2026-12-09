@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Send } from "lucide-react";
 import { legalDocs, nav, site } from "@/config/site";
-import { Monogram3D } from "./Monogram3D";
+import { Logo } from "./Logo";
 import { CookieSettingsButton } from "./CookieConsent";
 import { DigestForm } from "./forms/DigestForm";
 
@@ -29,14 +29,14 @@ export function Footer() {
       <div className="container grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-1">
           <div className="flex items-center gap-2.5">
-            <Monogram3D size={26} />
+            <Logo size={34} />
             <span className="font-bold">{site.name}</span>
           </div>
           <p className="mt-3 text-[0.95rem] text-muted">
-            Managed staffing for AI-training accounts. {site.trustLine}
+            AI task support. {site.trustLine}
           </p>
         </div>
-        <FooterList title="Company" links={[...nav.map((n) => ({ href: n.href, label: n.label })), { href: "/#faq", label: "FAQ" }, { href: "/about#contact", label: "Contact" }]} />
+        <FooterList title="Company" links={[...nav.map((n) => ({ href: n.href, label: n.label })), { href: "/#how", label: "How it works" }, { href: "/#contact", label: "Contact" }]} />
         <FooterList title="Legal" links={legalDocs.map((d) => ({ href: `/legal/${d.slug}`, label: d.title }))} />
         <div>
           <h3 className="text-base font-semibold">Get in touch</h3>
@@ -48,9 +48,9 @@ export function Footer() {
                 target="_blank" 
                 rel="noopener noreferrer"
               >
-                <Send className="h-3.5 w-3.5 text-[#24A1DE]" /> Telegram Hub
+                <Send className="h-3.5 w-3.5 text-[#24A1DE]" /> Chat on Telegram
               </a>
-              <span className="text-xs text-muted block ml-5">Live Agents & Admins</span>
+              <span className="text-xs text-muted block ml-5">No intake form required</span>
             </li>
             <li><a className="link" href={`mailto:${site.email.hello}`}>{site.email.hello}</a></li>
             <li><a className="link" href={`mailto:${site.email.access}`}>Accessibility requests</a></li>
@@ -62,7 +62,6 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="container flex flex-col gap-2 py-6 text-sm text-muted md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} {site.legalEntity}. We do not guarantee income. Earnings depend on platform task availability.</p>
-          <p>Account owners remain responsible for platform taxes and legal compliance.</p>
         </div>
       </div>
     </footer>

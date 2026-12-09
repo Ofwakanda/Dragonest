@@ -12,7 +12,7 @@ export default function NotFound() {
       <p className="mt-4 max-w-prose text-lg text-muted">The link may be old, or the page may have moved. These pages might help:</p>
       <ul className="mt-6 grid gap-3 text-lg">
         <li><Link className="link" href="/">Home</Link></li>
-        <li><Link className="link" href="/account-owners">For account owners</Link></li>
+        <li><Link className="link" href="/catalogue">AI services</Link></li>
         <li><Link className="link" href="/taskers">For taskers</Link></li>
         <li><Link className="link" href="/pricing">Pricing</Link></li>
         <li><Link className="link" href="/about#contact">Contact us</Link></li>

@@ -16,17 +16,17 @@ export const legal: Record<string, Doc> = {
     body: (
       <>
         <h2>1. Who we are</h2>
-        <p>{site.legalEntity} (&quot;{S}&quot;, &quot;we&quot;) provides managed staffing for AI-training accounts. These Terms apply to everyone who uses our website or services.</p>
-        <h2>2. Platform and account standards</h2>
-        <p>We provide managed evaluation and staffing services for AI training platforms. We decide eligibility after our own queue and health review. We may pause or stop work on any account if quality benchmarks are not met or if account integrity is compromised.</p>
-        <h2>3. Accounts and responsibility</h2>
-        <p>Account owners keep ownership of their accounts and remain solely responsible for platform taxes, reporting and legal compliance in their country. We are not a party to your agreement with any platform.</p>
+        <p>{site.legalEntity} (&quot;{S}&quot;, &quot;we&quot;) provides human evaluation and data quality services. These Terms apply to everyone who uses our website or services.</p>
+        <h2>2. Project and platform standards</h2>
+        <p>We agree the scope and permissions for each project before work begins. We do not take over personal accounts or handle individual platform qualifications.</p>
+        <h2>3. Third-party platforms</h2>
+        <p>You control your own third-party accounts. We are not a party to your agreement with any platform.</p>
         <h2>4. No income guarantee</h2>
         <p>We do not guarantee any level of work, earnings or income for account owners or taskers. Task availability is controlled by the platforms.</p>
         <h2>5. Fees</h2>
         <p>Our fees are listed on the <Link href="/pricing" className="link">pricing page</Link> and in your plan. We will give at least 30 days&apos; notice before changing fees on an active plan.</p>
         <h2>6. Acceptable use</h2>
-        <ul><li>Do not submit accounts you do not own.</li><li>Do not share passwords outside Telegram&apos;s end-to-end encrypted secret chat.</li><li>Do not misrepresent your identity, location or qualifications.</li><li>Do not harass or discriminate against anyone.</li></ul>
+        <ul><li>Do not send account passwords, verification codes, or session access by any channel.</li><li>Do not misrepresent your identity, location or qualifications.</li><li>Do not harass or discriminate against anyone.</li></ul>
         <h2>7. Ending the service</h2>
         <p>You may end the service at any time. We may suspend or end the service for breach of these Terms, platform-rule changes, security risks or suspected fraud.</p>
         <h2>8. Liability</h2>
@@ -44,14 +44,14 @@ export const legal: Record<string, Doc> = {
       <>
         <h2>1. Data we collect</h2>
         <ul>
-          <li><strong>Account owners:</strong> name, email, country, account details, platform credentials (Telegram encrypted chat only), invoices.</li>
+          <li><strong>Enquiries:</strong> If you contact us, we receive the contact information and message you choose to send. Please do not send platform credentials or verification codes.</li>
           <li><strong>Taskers:</strong> name, email, country, time zone, skills, identity-verification result, payout details, work records, session recordings, and any accommodation needs you choose to share.</li>
           <li><strong>Visitors:</strong> necessary cookies and, with consent only, anonymous analytics.</li>
         </ul>
         <h2>2. Why we use it</h2>
         <p>To provide the service, verify identity, prevent fraud, pay people, check quality, resolve disputes and meet legal obligations. We do not sell personal data or use it for advertising.</p>
         <h2>3. Sensitive information</h2>
-        <p>Accommodation information is optional, stored separately, and visible only to your coach and our accommodations lead. We never share it with account owners. We never ask for a diagnosis.</p>
+        <p>Requests for accommodations are optional. Describe what would help without including a diagnosis or medical records.</p>
         <h2>4. Retention</h2>
         <p>Session recordings: 90 days, or until a dispute closes. Audit logs: 2 years. Identity-verification results: as long as the law requires. Other data: while you use the service plus 12 months, unless the law requires longer.</p>
         <h2>5. Sharing</h2>
@@ -60,36 +60,6 @@ export const legal: Record<string, Doc> = {
         <p>You can ask to access, correct, delete, export or restrict your data, and object to processing, subject to legal limits. Email <a className="link" href={`mailto:${site.email.privacy}`}>{site.email.privacy}</a>. You may also complain to your local data-protection authority.</p>
         <h2 id="cookies">7. Cookies</h2>
         <p>Necessary cookies keep the site secure and remember your cookie choice. Analytics cookies are off unless you turn them on. You can change your choice any time with &quot;Cookie settings&quot; in the footer.</p>
-      </>
-    ),
-  },
-  "host-agreement": {
-    summary: "The agreement between account owners (hosts) and us.",
-    body: (
-      <>
-        <h2>1. Parties and scope</h2>
-        <p>This agreement is between you, the account owner (&quot;Host&quot;), and {S}. It covers the audit, onboarding, tasking and QA services for the accounts you submit.</p>
-        <h2>2. Your promises</h2>
-        <ul>
-          <li>You own each submitted account and are allowed to authorize work on it.</li>
-          <li>You have provided accurate information about your account status, queue, and qualifications.</li>
-          <li>You will keep two-factor sign-in on and approve prompts during agreed shifts.</li>
-          <li>You remain responsible for platform taxes, reporting and legal compliance.</li>
-        </ul>
-        <h2>3. Our promises</h2>
-        <ul>
-          <li>We only assign work to verified specialists who pass strict rubric benchmarks.</li>
-          <li>We verify every tasker&apos;s identity and skills and bind them to an NDA.</li>
-          <li>We exchange credentials exclusively via Telegram&apos;s end-to-end encrypted secret chat with verified admins and never share them with taskers.</li>
-          <li>We pay taskers at least {pricing.taskerShare}% of task earnings, weekly.</li>
-          <li>We replace a tasker within {pricing.replacementDays} business days on reasonable request.</li>
-        </ul>
-        <h2>4. Fees and invoices</h2>
-        <p>Fees are as listed on the pricing page at the time you sign. Invoices are monthly, show tasker pay and our fee separately, and are due within 7 days.</p>
-        <h2>5. Stopping work</h2>
-        <p>Either party may end this agreement at any time. We remove all tasker access the same business day and securely delete your credentials from our session storage within 7 days.</p>
-        <h2>6. Platform changes</h2>
-        <p>If a platform stops permitting managed work, we pause immediately and tell you. Neither party owes the other a penalty for this.</p>
       </>
     ),
   },
@@ -165,7 +135,7 @@ export const legal: Record<string, Doc> = {
     body: (
       <>
         <h2>Quality and security standards</h2>
-        <p>{S} works with verified domain specialists who follow strict quality benchmarks and secure session protocols to maintain account health, ratings, and operational continuity.</p>
+        <p>{S} agrees on review rules and permitted project access before work starts. We do not take over personal accounts.</p>
         <p>All work is performed in isolated virtual environments with tamper evident logging. We maintain client satisfaction scores above 4.8 out of 5.0 to protect every account in our network.</p>
         <h2>How we review</h2>
         <ul>

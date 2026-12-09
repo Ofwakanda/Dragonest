@@ -5,32 +5,33 @@
  * them before launch.
  */
 
+const helpEmail = "Middlemenai01@gmail.com";
+
 export const site = {
   name: "MIDDLEMEN",
   shortName: "MM",
   tagline: "",
   url: "https://www.middlemen.ai",
   description:
-    "Managed staffing for AI training accounts. We onboard, task and QA with vetted specialists. You keep 100% legal ownership and collect 55% of all earnings weekly with zero upfront fees.",
+    "Middlemen helps with AI tasks where the platform permits it. No account handover or login details required.",
   email: {
-    hello: "hello@middlemen.ai",
-    support: "support@middlemen.ai",
+    hello: helpEmail,
+    support: helpEmail,
     security: "security@middlemen.ai",
-    access: "access@middlemen.ai",
+    access: helpEmail,
     legal: "legal@middlemen.ai",
     privacy: "privacy@middlemen.ai",
   },
-  howItWorksUrl: "https://middlemen.online/account-owners#how-it-works",
   legalEntity: "Middlemen Operations Ltd.",
   jurisdiction: "United Kingdom",
   lastUpdated: "28 September 2026",
-  trustLine: "Transparent managed staffing with guaranteed weekly settlements and full owner control.",
+  trustLine: "No account handover or login details.",
   telegram: {
     hub: "https://t.me/MiddlemenHub",
     handle: "@MiddlemenHub",
     admins: "https://t.me/MiddlemenHub",
     channel: "https://t.me/MiddlemenHub",
-    label: "24/7 Telegram Contact",
+    label: "Chat on Telegram",
   },
 } as const;
 
@@ -49,7 +50,6 @@ export const pricing = {
 } as const;
 
 export const nav = [
-  { href: "/account-owners", label: "Account owners" },
   { href: "/taskers", label: "Taskers" },
   { href: "/catalogue", label: "Catalogue" },
   { href: "/pricing", label: "Pricing" },
@@ -60,7 +60,6 @@ export const nav = [
 export const legalDocs = [
   { slug: "terms", title: "Terms of Service" },
   { slug: "privacy", title: "Privacy Policy" },
-  { slug: "host-agreement", title: "Account Host Agreement" },
   { slug: "tasker-agreement", title: "Tasker & Evaluation Agreement" },
   { slug: "data-processing", title: "Data Processing Addendum" },
   { slug: "anti-discrimination", title: "Non-Discrimination Policy" },
@@ -75,8 +74,12 @@ export type PhotoSlot = { src?: string; alt?: string; credit?: string };
 /** Photo slot mappings. */
 export const photos = {
   homeHero: {
-    src: "/images/hero-nightshift.jpg",
-    alt: "Dedicated workspace with multiple monitors displaying development tools and telemetry.",
+    src: "/images/middlemen-review-workspace.webp",
+    alt: "A reviewer using a wheelchair compares material on a monitor at a desk.",
+  },
+  accessTools: {
+    src: "/images/middlemen-review-access-tools.webp",
+    alt: "A reviewer uses a high-contrast keyboard and a trackball at an AI review workstation.",
   },
   accountOwners: {
     src: "/images/account-owners-render.jpg",

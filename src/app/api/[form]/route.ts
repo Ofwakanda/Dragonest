@@ -1,18 +1,16 @@
 import { NextResponse } from "next/server";
 
 /**
- * Form intake endpoint for /api/account, /api/tasker, /api/assessment, /api/contact and /api/digest.
+ * Form intake endpoint for /api/tasker, /api/contact and /api/digest.
  * Re-validates everything server-side (never trust the client).
  * Sends real-time submission alerts to Telegram AND logs every submission to Google Sheets.
  */
 const MAX_FILE = 10 * 1024 * 1024;
 const TYPES = ["application/pdf", "image/png", "image/jpeg"];
 const REQUIRED: Record<string, string[]> = {
-  account: ["name", "email", "country", "platform", "status", "ownsAccount", "taxResponsibility", "agree"],
   tasker: ["name", "email", "country", "timezone", "hours", "adult", "verification", "recording", "agree"],
   contact: ["name", "email", "topic", "message"],
   digest: ["email"],
-  assessment: ["name", "email", "domain", "projectTarget", "experience", "agree"],
 };
 // Fields that must never be submitted through forms.
 const FORBIDDEN = /pass(word)?|otp|2fa_code|secret|card|ssn/i;
@@ -25,14 +23,12 @@ function escapeHtml(str: string): string {
 }
 
 async function sendTelegramAlert(form: string, reference: string, fd: FormData, files: File[]) {
-  const token = process.env.TELEGRAM_BOT_TOKEN || "9245182441:AAG_-U5paz3_tDoVRkQAWpjUjx60IHqIRJc";
-  const chatId = process.env.TELEGRAM_CHAT_ID || "-1002195217801";
-  if (!token || !chatId) return;
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return false;
 
   const titleMap: Record<string, string> = {
-    account: "[ACCOUNT] NEW ACCOUNT OWNER SUBMISSION",
     tasker: "[TASKER] NEW TASKER APPLICATION",
-    assessment: "[ASSESSMENT] NEW ASSESSMENT TAKER INTAKE",
     contact: "[CONTACT] NEW CONTACT MESSAGE",
     digest: "[NEWSLETTER] NEW SUBSCRIBER",
   };
@@ -52,26 +48,9 @@ async function sendTelegramAlert(form: string, reference: string, fd: FormData, 
   if (telegram) body += `• <b>Telegram:</b> ${telegram.startsWith("@") ? telegram : "@" + telegram}\n`;
   if (country) body += `• <b>Country:</b> ${country}\n`;
 
-  if (form === "account") {
-    body += `• <b>Platform:</b> ${escapeHtml(String(fd.get("platform") ?? "N/A"))}\n`;
-    body += `• <b>Status:</b> ${escapeHtml(String(fd.get("status") ?? "N/A"))}\n`;
-    const earnings = fd.get("earnings");
-    if (earnings) body += `• <b>Monthly Earnings:</b> ${escapeHtml(String(earnings))}\n`;
-    const domains = fd.getAll("domains").map(String).join(", ");
-    if (domains) body += `• <b>Domains:</b> ${escapeHtml(domains)}\n`;
-    const twofa = fd.get("twofa");
-    if (twofa) body += `• <b>2FA Active:</b> ${escapeHtml(String(twofa))}\n`;
-    const notes = fd.get("notes");
-    if (notes) body += `• <b>Notes:</b> ${escapeHtml(String(notes))}\n`;
-    const policy = fd.get("policyUrl");
-    if (policy) body += `• <b>Profile/Policy:</b> ${escapeHtml(String(policy))}\n`;
-  } else if (form === "tasker") {
+  if (form === "tasker") {
     body += `• <b>Timezone:</b> ${escapeHtml(String(fd.get("timezone") ?? "N/A"))}\n`;
     body += `• <b>Hours/Week:</b> ${escapeHtml(String(fd.get("hours") ?? "N/A"))}\n`;
-  } else if (form === "assessment") {
-    body += `• <b>Domain:</b> ${escapeHtml(String(fd.get("domain") ?? "N/A"))}\n`;
-    body += `• <b>Project Target:</b> ${escapeHtml(String(fd.get("projectTarget") ?? "N/A"))}\n`;
-    body += `• <b>Experience:</b> ${escapeHtml(String(fd.get("experience") ?? "N/A"))}\n`;
   } else if (form === "contact") {
     body += `• <b>Topic:</b> ${escapeHtml(String(fd.get("topic") ?? "N/A"))}\n`;
     body += `• <b>Message:</b>\n${escapeHtml(String(fd.get("message") ?? "N/A"))}\n`;
@@ -89,25 +68,14 @@ async function sendTelegramAlert(form: string, reference: string, fd: FormData, 
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: body,
-        parse_mode: "HTML",
-      }),
+      body: JSON.stringify({ chat_id: chatId, text: body, parse_mode: "HTML" }),
+      signal: AbortSignal.timeout(9000),
     });
-    if (!res.ok) {
-      console.warn("Telegram HTML alert failed, retrying plain text:", await res.text());
-      await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: body.replace(/<[^>]*>/g, ""),
-        }),
-      });
-    }
-  } catch (err) {
-    console.error("Telegram alert dispatch failed:", err);
+    const result = await res.json().catch(() => null);
+    return res.ok && result?.ok === true;
+  } catch {
+    // Never log the bot URL or credentials from a network error.
+    return false;
   }
 }
 
@@ -128,21 +96,9 @@ async function logToGoogleSheets(form: string, reference: string, fd: FormData, 
     email:       String(fd.get("email")       ?? "").trim(),
     telegram:    String(fd.get("telegram")    ?? "").trim(),
     country:     String(fd.get("country")     ?? "").trim(),
-    // Account-owner fields
-    platform:    String(fd.get("platform")    ?? "").trim(),
-    status:      String(fd.get("status")      ?? "").trim(),
-    earnings:    String(fd.get("earnings")    ?? "").trim(),
-    domains:     fd.getAll("domains").map(String).join(", "),
-    twofa:       String(fd.get("twofa")       ?? "").trim(),
-    policyUrl:   String(fd.get("policyUrl")   ?? "").trim(),
-    notes:       String(fd.get("notes")       ?? "").trim(),
     // Tasker fields
     timezone:    String(fd.get("timezone")    ?? "").trim(),
     hours:       String(fd.get("hours")       ?? "").trim(),
-    // Assessment fields
-    domain:      String(fd.get("domain")      ?? "").trim(),
-    projectTarget: String(fd.get("projectTarget") ?? "").trim(),
-    experience:  String(fd.get("experience")  ?? "").trim(),
     // Contact fields
     topic:       String(fd.get("topic")       ?? "").trim(),
     message:     String(fd.get("message")     ?? "").trim(),
@@ -165,7 +121,7 @@ async function logToGoogleSheets(form: string, reference: string, fd: FormData, 
 export async function POST(req: Request, { params }: { params: Promise<{ form: string }> }) {
   const { form } = await params;
   const required = REQUIRED[form];
-  if (!required) return NextResponse.json({ errors: { form: "Unknown form." } }, { status: 404 });
+  if (!Object.hasOwn(REQUIRED, form)) return NextResponse.json({ errors: { form: "Unknown form." } }, { status: 404 });
 
   let fd: FormData;
   try {
@@ -186,7 +142,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ form: s
       errors[key] = "For your security, don't send passwords, codes or card numbers through this form.";
     }
   }
-  for (const key of required) {
+  for (const key of required ?? []) {
     if (!String(fd.get(key) ?? "").trim()) {
       errors[key] = `Please complete “${key}”.`;
     }
@@ -208,12 +164,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ form: s
   if (Object.keys(errors).length) return NextResponse.json({ errors }, { status: 422 });
 
   const prefix =
-    { account: "ACC", tasker: "TSK", contact: "MSG", digest: "DIG", assessment: "ASM" }[
-      form as "account" | "tasker" | "contact" | "digest" | "assessment"
+    { tasker: "TSK", contact: "MSG", digest: "DIG" }[
+      form as "tasker" | "contact" | "digest"
     ] ?? "REF";
   const reference = `${prefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
 
-  // Dispatch real-time Telegram alert to the EMPIRE admin group
+  // Send the alert to the configured Telegram team inbox.
   await sendTelegramAlert(form, reference, fd, files);
 
   // Log to Google Sheets backup (fire-and-forget — never blocks the user response)

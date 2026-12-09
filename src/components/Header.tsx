@@ -2,11 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Send } from "lucide-react";
+import { Mail, Menu, X, Send } from "lucide-react";
 import { nav, site } from "@/config/site";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSelector } from "./LanguageSelector";
-import { Monogram3D } from "./Monogram3D";
+import { Logo } from "./Logo";
 
 export function Header() {
   const pathname = usePathname();
@@ -25,17 +25,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
-      <div className="container flex h-16 items-center justify-between gap-4 overflow-x-hidden">
+      <div className="container mm-header-row flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4">
         {/* Logo */}
         <Link href="/" className="group inline-flex items-center gap-2.5 rounded no-underline py-1 shrink-0" aria-label={`${site.name} home`}>
-          <Monogram3D size={26} />
-          <span className="text-xl font-bold tracking-tight text-ink">
+          <Logo size={34} />
+          <span className="text-sm sm:text-lg font-bold tracking-tight text-ink">
             {site.name}
           </span>
         </Link>
 
         {/* Desktop nav — 5 links, shown at lg+ */}
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-0.5">
             {nav.map((item) => {
               const active = pathname === item.href;
@@ -59,20 +59,16 @@ export function Header() {
         </nav>
 
         {/* Right controls */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <ThemeToggle />
-          {/* Single primary CTA — lime accent, one job */}
-          <Link
-            href="/account-owners#submit"
-            className="btn-accent hidden whitespace-nowrap !min-h-[38px] !py-2 !px-4 text-xs tracking-wide uppercase sm:inline-flex"
-          >
-            Get Started
-          </Link>
+          <a href={site.telegram.hub} className="mm-header-telegram" aria-label="Chat with Middlemen on Telegram" title="Chat on Telegram">
+            <Send className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="hidden min-[430px]:inline">Chat on Telegram</span>
+          </a>
           {/* Mobile menu toggle */}
           <button
             ref={buttonRef}
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded border border-line lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded border border-line xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((o) => !o)}
@@ -84,7 +80,7 @@ export function Header() {
       </div>
 
       {/* Mobile drawer */}
-      <nav id="mobile-nav" aria-label="Main" hidden={!open} className="border-t border-line bg-bg lg:hidden">
+      <nav id="mobile-nav" aria-label="Main" hidden={!open} className="border-t border-line bg-bg xl:hidden">
         <ul className="container flex flex-col py-2">
           {nav.map((item) => (
             <li key={item.href}>
@@ -98,18 +94,13 @@ export function Header() {
             </li>
           ))}
           <li className="mt-3 grid gap-2 pb-3 border-t border-line pt-3">
-            <a
-              href={site.telegram.hub}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded border border-line p-3 text-sm font-medium text-ink hover:bg-surface"
-            >
-              <Send className="h-4 w-4 text-muted" aria-hidden="true" /> Telegram Hub
+            <a href={site.telegram.hub} className="mm-header-telegram justify-center">
+              <Send className="h-4 w-4" aria-hidden="true" /> Chat on Telegram
             </a>
-            <Link href="/account-owners#submit" className="btn-accent text-sm text-center">
-              Get Started
-            </Link>
-            <div className="flex justify-center pt-1">
+            <a href={`mailto:${site.email.hello}`} className="mm-header-contact justify-center">
+              <Mail className="h-4 w-4" aria-hidden="true" /> Email Middlemen
+            </a>
+              <div className="flex justify-center pt-1">
               <LanguageSelector />
             </div>
           </li>
