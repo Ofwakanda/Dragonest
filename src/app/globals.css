@@ -312,24 +312,38 @@ body {
     background-image:linear-gradient(180deg,rgba(9,16,13,.35),rgba(9,16,13,.86) 28%,rgba(9,16,13,.96) 75%,rgba(9,16,13,.99)), var(--mm-task-photo);}
 }
 
-.mm-progress-grid {display:grid; gap:1rem; list-style:none; padding:0; margin:0;}
-.mm-progress-scene {
-  min-height:15rem; display:grid; align-items:end; padding:clamp(1.25rem,3vw,2.25rem);
-  background:#111d18; color:#f0f5ed; border:1px solid #3a4e43; border-radius:1.15rem;
-  background-image:linear-gradient(90deg,#101914 3%,rgba(16,25,20,.95) 25%,rgba(16,25,20,.74) 54%,rgba(16,25,20,.21) 100%),var(--mm-progress-image);
+/* Photos support the existing homepage sections without adding another stop. */
+.mm-flow-vetting {
+  border-radius:1rem; border:1px solid #344638; padding:clamp(1rem,3vw,1.8rem);
+  padding-top:clamp(5rem,11vw,9rem);
+  background:#111b15 linear-gradient(180deg,rgba(11,18,15,.18),rgba(11,18,15,.88) 56%,#111b15);
+  background-image:linear-gradient(180deg,rgba(11,18,15,.14),rgba(11,18,15,.87) 56%,#111b15),url("/images/middlemen-hero-owners.webp");
+  background-size:cover; background-position:center 36%;
+}
+.mm-flow-vetting .mm-step-card {background:#14211b; border-color:#476052;}
+.mm-flow-vetting .mm-step-card h3,.mm-flow-vetting .mm-step-card p {color:#eaf2ec;}
+.mm-flow-vetting .mm-step-card svg {color:#c4ef8f;}
+.mm-flow-vetting .mm-card-label {color:#c4ef8f;}
+.mm-flow-vetting-note {margin-top:1rem; color:#dfeae1; font-size:.875rem;}
+.mm-tasking-panel.mm-flow-access {
+  background-image:linear-gradient(90deg,#101b16 0%,rgba(16,27,22,.96) 39%,rgba(16,27,22,.74) 67%,rgba(16,27,22,.22)),url("/images/middlemen-hero-accessibility.webp");
+}
+.mm-flow-work {
+  display:grid; align-items:end; min-height:17rem; padding:1.15rem;
+  border-radius:1rem; border:1px solid #384a40; color:#f2f8f2; background:#122019;
+  background-image:linear-gradient(180deg,rgba(10,18,14,.03) 16%,rgba(10,18,14,.62) 52%,#0a120e 83%),var(--mm-work-image);
   background-size:cover; background-position:center;
 }
-.mm-progress-copy {max-width:22rem;}
-.mm-progress-copy h3 {margin:.45rem 0; font-size:clamp(1.2rem,2.4vw,1.75rem); line-height:1.15; font-weight:700;}
-.mm-progress-copy p:not(.mm-progress-number) {color:#e0ebe2; line-height:1.5;}
-.mm-progress-number {font-size:.72rem; font-weight:750; letter-spacing:.12em; color:#c9ed9d;}
-@media (min-width:780px) {
-  .mm-progress-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
-  .mm-progress-scene:first-child {grid-column:1/-1; min-height:21rem; background-position:center 52%;}
-}
-@media (max-width:600px) {
-  .mm-progress-scene {
-    min-height:16rem; background-position:66% center;
-    background-image:linear-gradient(180deg,rgba(16,25,20,.1),rgba(16,25,20,.77) 43%,#101914 79%),var(--mm-progress-image);
+.mm-flow-review {--mm-work-image:url("/images/middlemen-task-review.webp"); background-position:66% 40%;}
+.mm-flow-labels {--mm-work-image:url("/images/middlemen-hero-catalogue.webp"); background-position:73% 36%;}
+.mm-flow-test {--mm-work-image:url("/images/middlemen-hero-trust.webp"); background-position:69% 45%;}
+.mm-flow-work h3 {color:#f5faf5; font-size:1.2rem; font-weight:700; margin-bottom:.32rem;}
+.mm-flow-work p {color:#e2ede4;}
+@media (max-width:767px) {
+  .mm-flow-vetting {padding-top:6rem; background-position:71% top;}
+  .mm-tasking-panel.mm-flow-access {
+    background-image:linear-gradient(180deg,rgba(16,27,22,.2),rgba(16,27,22,.94) 29%,#101b16 58%),url("/images/middlemen-hero-accessibility.webp");
+    background-position:66% top; padding-top:6rem;
   }
+  .mm-flow-work {min-height:14rem;}
 }

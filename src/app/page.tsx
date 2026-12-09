@@ -4,7 +4,6 @@ import { vettingSteps } from "@/config/tasking";
 import { ArrowRight, Mail, Send } from "lucide-react";
 import { TaskingBackdrop } from "@/components/TaskingBackdrop";
 import { SimulatorComingSoon } from "@/components/SimulatorComingSoon";
-import { ProjectProgress } from "@/components/ProjectProgress";
 import { Section } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 
@@ -27,16 +26,17 @@ export default function Home() {
         <Link href="/account-owners" className="mm-hero-email inline-flex items-center gap-2 text-sm">See how platform vetting works <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </TaskingBackdrop>
       <Section id="how" eyebrow="For account owners" title="We check first. You decide what happens next.">
-        <div className="grid gap-4 md:grid-cols-3">{vettingSteps.map(({ icon: Icon, title, body }, index) => (
+        <div className="mm-flow-vetting"><div className="grid gap-4 md:grid-cols-3">{vettingSteps.map(({ icon: Icon, title, body }, index) => (
           <article key={title} className="card mm-step-card">
             <div className="flex items-center justify-between"><Icon className="h-6 w-6 text-accent-ink" aria-hidden="true" /><span className="mm-card-label" aria-hidden="true">0{index + 1}</span></div>
             <h3 className="mt-3 text-lg font-semibold">{title}</h3><p className="mt-2 text-muted">{body}</p>
           </article>
         ))}</div>
-        <p className="mt-5 text-sm text-muted">We never ask for your password, one-time codes, or a logged-in session.</p>
+        <p className="mm-flow-vetting-note">We never ask for your password, one-time codes, or a logged-in session.</p>
+        </div>
       </Section>
       <Section id="accessible-tasking" tone="tint" eyebrow="For disabled and neurodivergent taskers" title="The way you work should work for you.">
-        <div className="mm-tasking-panel">
+        <div className="mm-tasking-panel mm-flow-access">
           <div className="space-y-4 mm-tasking-panel-copy">
             <p>Attention to detail and good judgment matter in AI review. Using assistive technology or working at a different pace doesn’t change that.</p>
             <p>Tell us what you need to do the work: keyboard navigation, written instructions, captions, or a different pace. We’ll check what the task and platform can support. No diagnosis needed.</p>
@@ -50,12 +50,12 @@ export default function Home() {
       </Section>
       <Section id="work-types" eyebrow="The work" title="What AI taskers do">
         <div className="grid gap-4 md:grid-cols-3">
-          <article className="card"><h3 className="font-semibold">Review AI answers</h3><p className="mt-2 text-muted">Check whether an answer follows the instructions.</p></article>
-          <article className="card"><h3 className="font-semibold">Check data labels</h3><p className="mt-2 text-muted">Catch mistakes where labels don’t match the examples.</p></article>
-          <article className="card"><h3 className="font-semibold">Test workflows</h3><p className="mt-2 text-muted">Find steps where an AI tool makes the wrong choice.</p></article>
+          <article className="mm-flow-work mm-flow-review"><div><h3>Review AI answers</h3><p>Check whether an answer follows the instructions.</p></div></article>
+          <article className="mm-flow-work mm-flow-labels"><div><h3>Check data labels</h3><p>Catch mistakes where labels don’t match the examples.</p></div></article>
+          <article className="mm-flow-work mm-flow-test"><div><h3>Test workflows</h3><p>Find steps where an AI tool makes the wrong choice.</p></div></article>
         </div>
+        <Link href="/catalogue" className="link mt-5 inline-flex items-center gap-2">Browse the work catalogue <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </Section>
-      <ProjectProgress />
       <SimulatorComingSoon />
       <Section id="contact" tone="tint" eyebrow="Direct contact" title="Reach the Middlemen team">
         <div className="flex flex-wrap gap-3">
