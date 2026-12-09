@@ -23,6 +23,9 @@ export default function Home() {
           <a href={site.telegram.hub} className="mm-hero-primary"><Send className="h-4 w-4" aria-hidden="true" /> Chat on Telegram</a>
           <a href={`mailto:${site.email.hello}`} className="mm-hero-telegram"><Mail className="h-4 w-4" aria-hidden="true" /> Email us</a>
         </div>
+        <p className="max-w-sm text-sm leading-relaxed text-[#e8f0e4]">
+          Our AI taskers in Austria, Canada, and the UK are ready to help with work your platform permits.
+        </p>
         <Link href="/account-owners" className="mm-hero-email inline-flex items-center gap-2 text-sm">See how platform vetting works <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </TaskingBackdrop>
       <Section id="how" eyebrow="For account owners" title="We check first. You decide what happens next.">
