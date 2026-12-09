@@ -13,7 +13,7 @@ export const metadata = pageMeta({
 export default function AboutPage() {
   return (
     <>
-      <TaskingBackdrop image="remote" eyebrow="About Middlemen" title="Making room for disabled reviewers in AI tasking"
+      <TaskingBackdrop image="about" eyebrow="About Middlemen" title="Making room for disabled reviewers in AI tasking"
         description="Middlemen exists to make AI review work easier to access. We focus on what people can do well and what they need to do it.">
         <Link href="/accessibility" className="mm-hero-primary">Accessibility and accommodations</Link>
       </TaskingBackdrop>

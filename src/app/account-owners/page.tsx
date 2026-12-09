@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 export default function AccountOwners() {
   return (
     <>
-      <TaskingBackdrop image="review" eyebrow="For account owners" title="Can someone help with your AI tasks?"
+      <TaskingBackdrop image="owners" eyebrow="For account owners" title="Can someone help with your AI tasks?"
         description="It depends on your platform. Middlemen vets the request and tells you whether a reviewer can help and how to arrange it.">
         <div className="flex flex-wrap gap-3">
           <a className="mm-hero-primary" href={site.telegram.hub}>Chat on Telegram</a>

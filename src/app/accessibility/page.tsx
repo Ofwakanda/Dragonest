@@ -13,7 +13,7 @@ export const metadata = pageMeta({
 export default function AccessibilityPage() {
   return (
     <>
-      <TaskingBackdrop image="remote" eyebrow="Accessibility" title="AI review work should be accessible"
+      <TaskingBackdrop image="accessibility" eyebrow="Accessibility" title="AI review work should be accessible"
         description="Disabled and neurodivergent reviewers bring expertise to this work. Tell us what would help you review, practice, or get in touch. You don’t need to share a diagnosis.">
         <a href={`mailto:${site.email.access}`} className="mm-hero-primary inline-flex items-center gap-2"><Mail aria-hidden="true" className="h-4 w-4" /> Email accessibility support</a>
       </TaskingBackdrop>

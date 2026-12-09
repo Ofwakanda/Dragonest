@@ -283,6 +283,11 @@ body {
 /* Photography is decorative; every heading, link and explanation is real text. */
 .mm-backdrop-review { --mm-task-photo:url("/images/middlemen-task-review.webp"); --mm-task-focus:64% 42%; }
 .mm-backdrop-remote { --mm-task-photo:url("/images/middlemen-remote-work.webp"); --mm-task-focus:58% 48%; }
+.mm-backdrop-owners { --mm-task-photo:url("/images/middlemen-hero-owners.webp"); --mm-task-focus:69% center; }
+.mm-backdrop-about { --mm-task-photo:url("/images/middlemen-hero-about.webp"); --mm-task-focus:72% center; }
+.mm-backdrop-accessibility { --mm-task-photo:url("/images/middlemen-hero-accessibility.webp"); --mm-task-focus:73% center; }
+.mm-backdrop-catalogue { --mm-task-photo:url("/images/middlemen-hero-catalogue.webp"); --mm-task-focus:78% center; }
+.mm-backdrop-trust { --mm-task-photo:url("/images/middlemen-hero-trust.webp"); --mm-task-focus:68% center; }
 .mm-tasking-backdrop {
   background-color:#111a15;
   background-image:linear-gradient(90deg, rgba(9,16,13,.98) 0%, rgba(9,16,13,.91) 37%, rgba(9,16,13,.58) 62%, rgba(9,16,13,.14) 100%), var(--mm-task-photo);
@@ -297,14 +302,12 @@ body {
 .mm-backdrop-actions {display:grid; gap:1rem; justify-items:start;}
 .mm-tasking-panel {
   background:#152019 linear-gradient(90deg,rgba(10,17,14,.96),rgba(10,17,14,.83) 55%,rgba(10,17,14,.26));
-  background-image:linear-gradient(90deg,rgba(10,17,14,.98),rgba(10,17,14,.83) 55%,rgba(10,17,14,.26)),url("/images/middlemen-remote-work.webp");
   background-size:cover; background-position:center 55%; border-radius:1rem; padding:clamp(1.25rem,5vw,3.5rem);
 }
 .mm-tasking-panel-copy {max-width:39rem;color:#eff3ee;}
 .mm-tasking-panel-copy a {color:#e4f4ca;text-decoration:underline;text-underline-offset:.22em;}
 .mm-tasking-panel-copy a:hover {color:#fff;}
 @media(max-width:760px) {
-  .mm-tasking-backdrop {min-height:29rem;align-items:end;background-position:60% center;
+  .mm-tasking-backdrop {min-height:29rem;align-items:end;background-position:var(--mm-task-focus);
     background-image:linear-gradient(180deg,rgba(9,16,13,.35),rgba(9,16,13,.86) 28%,rgba(9,16,13,.96) 75%,rgba(9,16,13,.99)), var(--mm-task-photo);}
-  .mm-tasking-panel {background-image:linear-gradient(135deg,rgba(10,17,14,.94),rgba(10,17,14,.85)),url("/images/middlemen-remote-work.webp");}
 }

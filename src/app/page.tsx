@@ -3,6 +3,7 @@ import { site } from "@/config/site";
 import { vettingSteps } from "@/config/tasking";
 import { ArrowRight, Mail, Send } from "lucide-react";
 import { TaskingBackdrop } from "@/components/TaskingBackdrop";
+import { SimulatorComingSoon } from "@/components/SimulatorComingSoon";
 import { Section } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 
@@ -53,6 +54,7 @@ export default function Home() {
           <article className="card"><h3 className="font-semibold">Test workflows</h3><p className="mt-2 text-muted">Find steps where an AI tool makes the wrong choice.</p></article>
         </div>
       </Section>
+      <SimulatorComingSoon />
       <Section id="contact" tone="tint" eyebrow="Direct contact" title="Reach the Middlemen team">
         <div className="flex flex-wrap gap-3">
           <a href={site.telegram.hub} className="btn-accent inline-flex items-center gap-2"><Send className="h-4 w-4" aria-hidden="true" /> Chat on Telegram</a>

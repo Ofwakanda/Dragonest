@@ -4,7 +4,7 @@ export function TaskingBackdrop({ eyebrow, title, description, image = "review",
   eyebrow: string;
   title: string;
   description: string;
-  image?: "review" | "remote";
+  image?: "review" | "owners" | "remote" | "about" | "accessibility" | "catalogue" | "trust";
   main?: boolean;
   children?: ReactNode;
 }) {

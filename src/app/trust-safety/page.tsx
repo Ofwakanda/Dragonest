@@ -1,5 +1,6 @@
 import { site } from "@/config/site";
-import { FinalCta, PageHero, Section } from "@/components/ui";
+import { FinalCta, Section } from "@/components/ui";
+import { TaskingBackdrop } from "@/components/TaskingBackdrop";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({ title: "Trust & Safety", description: "How Middlemen checks platform permission, reviewer access, and client authorization before working.", path: "/trust-safety" });
@@ -7,7 +8,7 @@ export const metadata = pageMeta({ title: "Trust & Safety", description: "How Mi
 export default function TrustSafety() {
   return (
     <>
-      <PageHero eyebrow="Trust & safety" title="Keep control of your accounts" subhead="Initial enquiries need no account access. We can scope work using approved, redacted examples or an authorized test environment." />
+      <TaskingBackdrop image="trust" eyebrow="Trust & safety" title="Keep control of your accounts" description="Initial enquiries need no account access. We can scope work using approved, redacted examples or an authorized test environment." />
       <Section id="session" title="Before work begins">
         <div className="grid gap-4 md:grid-cols-3">
           <article className="card"><h3 className="font-semibold">Check the platform rules</h3><p className="mt-2 text-muted">Confirm that the work, the reviewers’ locations, and the access method are permitted. Ask for written clarification when needed.</p></article>
