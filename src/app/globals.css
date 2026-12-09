@@ -347,3 +347,7 @@ body {
   }
   .mm-flow-work {min-height:14rem;}
 }
+
+/* Leave the section heading clear of the sticky site header when following a shortcut. */
+main section[id] {scroll-margin-top:4.75rem;}
+.mm-path-nav a:focus-visible { outline-offset:3px; }

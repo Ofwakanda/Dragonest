@@ -10,6 +10,9 @@ import { Logo } from "./Logo";
 
 export function Header() {
   const pathname = usePathname();
+  const current = (href: string) => pathname === href ||
+    (href === "/account-owners" && ["/", "/taskers", "/accessibility"].includes(pathname)) ||
+    (href === "/ai-teams" && ["/catalogue", "/pricing", "/ratings", "/trust-safety"].includes(pathname));
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -38,7 +41,7 @@ export function Header() {
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-0.5">
             {nav.map((item) => {
-              const active = pathname === item.href;
+              const active = current(item.href);
               return (
                 <li key={item.href}>
                   <Link
@@ -86,7 +89,7 @@ export function Header() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
+                aria-current={current(item.href) ? "page" : undefined}
                 className="block rounded px-3 py-3 text-base font-medium text-ink no-underline hover:bg-surface"
               >
                 {item.label}

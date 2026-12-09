@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FinalCta, Section, Steps } from "@/components/ui";
+import { PathNav } from "@/components/PathNav";
 import { TaskingBackdrop } from "@/components/TaskingBackdrop";
 import { site } from "@/config/site";
 import { vettingSteps } from "@/config/tasking";
@@ -21,6 +22,7 @@ export default function AccountOwners() {
           <Link href="#vetting" className="mm-hero-telegram">See what we check</Link>
         </div>
       </TaskingBackdrop>
+      <PathNav audience="owners" />
       <Section id="vetting" title="How we vet a request">
         <Steps steps={vettingSteps.map(({ title, body }) => ({ title, body }))} />
       </Section>

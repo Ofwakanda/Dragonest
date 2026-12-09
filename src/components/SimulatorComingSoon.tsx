@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Section } from "@/components/ui";
 
 export function SimulatorComingSoon() {
@@ -7,6 +8,7 @@ export function SimulatorComingSoon() {
         Practice reviewing AI answers, checking data labels, and testing workflows with fictional examples.
         No third-party tasking account needed.
       </p>
+      <Link className="link mt-4 inline-block" href="/training">See the planned course and simulator skills</Link>
     </Section>
   );
 }

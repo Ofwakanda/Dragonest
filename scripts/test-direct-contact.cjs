@@ -4,7 +4,9 @@ const base = new URL(process.argv[2] || 'http://127.0.0.1:3000');
 assert(['localhost', '127.0.0.1'].includes(base.hostname));
 const request = (p, options) => fetch(new URL(p, base), options);
 const pages = {
-  '/': ['AI tasking that includes disabled reviewers.', 'mm-tasking-backdrop', 'mm-backdrop-review', 'Simulator coming soon', 'mm-flow-vetting', 'mm-flow-access', 'mm-flow-review', 'mm-flow-labels', 'mm-flow-test', 'Taskers based in Austria, Canada, and the UK are ready to guide you.' ],
+  '/': ['AI tasking that includes disabled reviewers.', 'mm-tasking-backdrop', 'mm-backdrop-review', 'Simulator coming soon', 'mm-flow-vetting', 'mm-flow-access', 'mm-flow-review', 'mm-flow-labels', 'mm-flow-test', 'Account owner sections', 'Hiring reviewers for an AI team?', 'Taskers based in Austria, Canada, and the UK are ready to guide you.' ],
+  '/ai-teams': ['AI team sections', 'Scope a pilot', 'id="services"', 'id="quality"', 'id="data"', 'id="pilots"', 'id="questions"', 'id="team-contact"', 'View a fictional example scorecard'],
+  '/training': ['Training Simulator', 'AI Task Training Course', 'Response Review &amp; Evidence', 'Professional Workflow Demonstration', 'Published pay example'],
   '/about': ['Making room for disabled reviewers', 'mm-tasking-backdrop', 'mm-backdrop-about' ],
   '/account-owners': ['How we vet a request', 'mm-backdrop-owners', 'No login handover', 'Get live guidance on AI tasks', 'screen sharing', 'We don’t take remote control'],
   '/taskers': ['AI tasking for disabled and neurodivergent reviewers', 'mm-backdrop-remote', 'Simulator coming soon'],
@@ -19,6 +21,11 @@ const pages = {
     for (const value of ['href="https://t.me/MiddlemenHub"', 'href="mailto:Middlemenai01@gmail.com"', ...required]) {
       assert(html.includes(value), page + ' missing ' + value);
     }
+    if (page === '/training') {
+      assert.equal((html.match(/>Coming Soon<\/span>/g) || []).length, 9, 'two training products and seven skills');
+      assert.equal((html.match(/>Published pay example<\/p>/g) || []).length, 7);
+      assert(!/buy now|enroll now|open simulator/i.test(html));
+    }
     if (page === '/') {
       assert(!html.includes('id="project-progress"') && !html.includes('Project progress &amp; evidence'), 'standalone demo still present');
       assert(!/platform-(mercor|handshake)|\$99,000/i.test(html), 'unverified account screenshots or payout claims');
@@ -27,6 +34,11 @@ const pages = {
     assert(!/submit (your )?account|verified host accounts/i.test(html), page);
     assert(!/middlemen-review-(workspace|access-tools)\.webp/.test(html), page);
   }
+  const sitemap = await request('/sitemap.xml').then(r => r.text());
+  for (const path of ['/ai-teams', '/training']) assert(sitemap.includes('https://middlemen.online' + path), path);
+  const oldTraining = await request('/ai-study', {redirect:'manual'});
+  assert.equal(oldTraining.status, 308);
+  assert.equal(new URL(oldTraining.headers.get('location'), base).pathname, '/training');
   for (const p of ['/api/account', '/api/assessment']) {
     assert.equal((await request(p, {method:'POST', body:'not a form'})).status, 404, p);
   }

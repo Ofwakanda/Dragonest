@@ -11,7 +11,7 @@ export const site = {
   name: "MIDDLEMEN",
   shortName: "MM",
   tagline: "",
-  url: "https://www.middlemen.ai",
+  url: "https://middlemen.online",
   description:
     "Disability-inclusive AI tasking. Middlemen checks what your platform allows before any work starts.",
   email: {
@@ -50,12 +50,10 @@ export const pricing = {
 } as const;
 
 export const nav = [
-  { href: "/account-owners", label: "Account owners" },
-  { href: "/taskers", label: "Taskers" },
+  { href: "/account-owners", label: "Account Owners" },
+  { href: "/ai-teams", label: "AI Teams" },
+  { href: "/training", label: "Training" },
   { href: "/about", label: "About" },
-  { href: "/catalogue", label: "Catalogue" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/trust-safety", label: "Trust & safety" },
 ] as const;
 
 export const legalDocs = [

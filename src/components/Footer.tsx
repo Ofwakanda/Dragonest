@@ -33,10 +33,10 @@ export function Footer() {
             <span className="font-bold">{site.name}</span>
           </div>
           <p className="mt-3 text-[0.95rem] text-muted">
-            AI task support. {site.trustLine}
+            Live AI task coaching for individuals. Human AI evaluation and data quality for teams.
           </p>
         </div>
-        <FooterList title="Company" links={[...nav.map((n) => ({ href: n.href, label: n.label })), { href: "/#how", label: "How it works" }, { href: "/#contact", label: "Contact" }]} />
+        <FooterList title="Company" links={[...nav.map((n) => ({ href: n.href, label: n.label })), { href: "/accessibility", label: "Accessibility" }, { href: "/ai-teams#data", label: "Data handling" }, { href: "/#contact", label: "Contact" }]} />
         <FooterList title="Legal" links={legalDocs.map((d) => ({ href: `/legal/${d.slug}`, label: d.title }))} />
         <div>
           <h3 className="text-base font-semibold">Get in touch</h3>

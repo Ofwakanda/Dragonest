@@ -4,6 +4,7 @@ import { vettingSteps } from "@/config/tasking";
 import { ArrowRight, Mail, Send } from "lucide-react";
 import { TaskingBackdrop } from "@/components/TaskingBackdrop";
 import { SimulatorComingSoon } from "@/components/SimulatorComingSoon";
+import { PathNav } from "@/components/PathNav";
 import { Section } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 
@@ -27,7 +28,9 @@ export default function Home() {
           Taskers based in Austria, Canada, and the UK are ready to guide you. You stay in control of your account and do the work yourself.
         </p>
         <Link href="/account-owners" className="mm-hero-email inline-flex items-center gap-2 text-sm">See how live guidance works <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        <Link href="/ai-teams" className="mm-hero-email inline-flex items-center gap-2 text-sm">Hiring reviewers for an AI team? <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </TaskingBackdrop>
+      <PathNav audience="owners" />
       <Section id="how" eyebrow="For account owners" title="We check first. You decide what happens next.">
         <div className="mm-flow-vetting"><div className="grid gap-4 md:grid-cols-3">{vettingSteps.map(({ icon: Icon, title, body }, index) => (
           <article key={title} className="card mm-step-card">
@@ -51,13 +54,13 @@ export default function Home() {
           </div>
         </div>
       </Section>
-      <Section id="work-types" eyebrow="The work" title="What AI taskers do">
+      <Section id="work-types" eyebrow="Coaching topics" title="What you can learn to do">
         <div className="grid gap-4 md:grid-cols-3">
           <article className="mm-flow-work mm-flow-review"><div><h3>Review AI answers</h3><p>Check whether an answer follows the instructions.</p></div></article>
           <article className="mm-flow-work mm-flow-labels"><div><h3>Check data labels</h3><p>Catch mistakes where labels don’t match the examples.</p></div></article>
           <article className="mm-flow-work mm-flow-test"><div><h3>Test workflows</h3><p>Find steps where an AI tool makes the wrong choice.</p></div></article>
         </div>
-        <Link href="/catalogue" className="link mt-5 inline-flex items-center gap-2">Browse the work catalogue <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        <Link href="/training" className="link mt-5 inline-flex items-center gap-2">See the planned training skills <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </Section>
       <SimulatorComingSoon />
       <Section id="contact" tone="tint" eyebrow="Direct contact" title="Reach the Middlemen team">
