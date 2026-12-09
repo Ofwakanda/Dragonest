@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "About Middlemen | Disability-inclusive AI tasking",
-  description: "Why Middlemen puts disabled and neurodivergent reviewers at the centre of AI tasking and checks what platforms allow before work starts.",
+  description: "Middlemen helps beginners, including disabled and neurodivergent reviewers, get started with AI tasking and set up their own accounts.",
   path: "/about",
 });
 
@@ -15,8 +15,15 @@ export default function AboutPage() {
     <>
       <TaskingBackdrop image="about" eyebrow="About Middlemen" title="Making room for disabled reviewers in AI tasking"
         description="Middlemen exists to make AI review work easier to access. We focus on what people can do well and what they need to do it.">
-        <Link href="/accessibility" className="mm-hero-primary">Accessibility and accommodations</Link>
+        <a href={site.telegram.hub} className="mm-hero-primary">Ask Middlemen about signup</a>
+        <Link href="/accessibility" className="mm-hero-telegram">Accessibility and accommodations</Link>
       </TaskingBackdrop>
+      <Section id="onboarding" eyebrow="Signup support" title="New to AI tasking? We can help you onboard." tone="tint">
+        <div className="max-w-3xl space-y-4 text-muted">
+          <p>Middlemen helps beginners, including disabled and neurodivergent people, get started on AI tasking platforms. We point you to the official signup page, walk you through what you’ll need, and explain what to expect.</p>
+          <p>You create and verify your own account. The platform decides whether to accept your application. We never ask for your password, verification codes, or identity documents.</p>
+        </div>
+      </Section>
       <Section id="mission" title="What this looks like in practice">
         <div className="max-w-3xl">
           <div className="space-y-4 text-muted">

@@ -371,3 +371,44 @@ main section[id] {scroll-margin-top:4.75rem;}
     background-position:68% top;
   }
 }
+
+.mm-practice-story {
+  color: #eff6ff;
+  background:
+    linear-gradient(115deg, rgba(9, 18, 33, .94), rgba(9, 18, 33, .76)),
+    var(--mm-practice-photo) center / cover no-repeat,
+    #0b1220;
+  border-block: 1px solid #334b65;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.mm-practice-taskers { --mm-practice-photo: url("/images/middlemen-simulator-coaching-bg.webp"); }
+.mm-practice-access { --mm-practice-photo: url("/images/middlemen-simulator-access-bg.webp"); }
+.mm-practice-grid { display: grid; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.mm-practice-copy .mm-kicker { color: #a9e3ff; }
+.mm-practice-copy h2 {
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  line-height: 1.12;
+  font-weight: 700;
+  margin-block: .65rem 1rem;
+  text-wrap: balance;
+}
+.mm-practice-copy > p:not(.mm-kicker) { color: #dce8f4; line-height: 1.7; max-width: 47ch; }
+.mm-practice-copy > p + p { margin-top: .65rem; }
+.mm-practice-frame {
+  min-width: 0;
+  display: grid;
+  gap: .7rem;
+  margin: 0;
+  padding: clamp(.55rem, 2vw, 1rem);
+  border: 1px solid #6282a5;
+  border-radius: 1rem;
+  background: linear-gradient(143deg, #223b5a, #172945 54%, #101727);
+}
+.mm-practice-frame img { display: block; border-radius: .45rem; width: 100%; height: auto; }
+.mm-practice-frame figcaption { color: #dce8f4; font-size: .85rem; line-height: 1.5; }
+.mm-practice-access .mm-practice-frame { width: 100%; max-width: 24rem; }
+@media (min-width: 52rem) {
+  .mm-practice-taskers .mm-practice-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .mm-practice-access .mm-practice-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .mm-practice-access .mm-practice-frame { justify-self: center; }
+}

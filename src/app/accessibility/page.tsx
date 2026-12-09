@@ -17,6 +17,20 @@ export default function AccessibilityPage() {
         description="Disabled and neurodivergent reviewers bring expertise to this work. Tell us what would help you review, practice, or get in touch. You don’t need to share a diagnosis.">
         <a href={`mailto:${site.email.access}`} className="mm-hero-primary inline-flex items-center gap-2"><Mail aria-hidden="true" className="h-4 w-4" /> Email accessibility support</a>
       </TaskingBackdrop>
+      <section className="mm-practice-story mm-practice-access" aria-labelledby="practice-access-heading">
+        <div className="container mm-practice-grid">
+          <div className="mm-practice-copy">
+            <p className="mm-kicker">What can help</p>
+            <h2 id="practice-access-heading">Clear instructions. Time to read them.</h2>
+            <p>The practice screen separates the rule from the case, so learners can read one thing at a time.</p>
+            <p>Ask about written guidance, captions, keyboard access, or pacing. We check what each task and platform can support.</p>
+          </div>
+          <figure className="mm-practice-frame">
+            <img src="/images/middlemen-simulator-mobile.webp" width={352} height={462} loading="lazy" decoding="async" alt="Middlemen simulator on mobile, with the review guideline above the case and evidence." />
+            <figcaption>Middlemen simulator on mobile. Fictional practice case.</figcaption>
+          </figure>
+        </div>
+      </section>
       <Section id="support" title="Ways we can discuss supporting you" intro="What works depends on the project and the platform’s tools. We’ll explain what we can support before you start.">
         <FeatureGrid items={[
           { icon: Keyboard, title: "Keyboard or screen reader", body: "Tell us which device or assistive technology you use so we can check whether it works with the task interface." },

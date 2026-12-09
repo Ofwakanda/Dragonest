@@ -7,10 +7,10 @@ const pages = {
   '/': ['AI tasking that includes disabled reviewers.', 'mm-tasking-backdrop', 'mm-backdrop-review', 'Simulator coming soon', 'mm-flow-vetting', 'mm-flow-access', 'mm-flow-review', 'mm-flow-labels', 'mm-flow-test', 'Account owner sections', 'Hiring reviewers for an AI team?', 'No account yet? Get signup help', 'href="/account-owners#coaching-pricing"', 'Taskers based in Austria, Canada, and the UK are ready to guide you.' ],
   '/ai-teams': ['AI team sections', 'Scope a pilot', 'id="services"', 'id="quality"', 'id="data"', 'id="pilots"', 'id="questions"', 'id="team-contact"', 'View a fictional example scorecard', 'Mutual NDA before confidential data', 'data processing agreement', 'Named, limited reviewer access', 'No unapproved downloads', 'suspected data incident', 'mm-service-pilot'],
   '/training': ['Training Simulator', 'AI Task Training Course', 'Response Review &amp; Evidence', 'Professional Workflow Demonstration', 'Published listing rate'],
-  '/about': ['Making room for disabled reviewers', 'mm-tasking-backdrop', 'mm-backdrop-about' ],
+  '/about': ['Making room for disabled reviewers', 'mm-tasking-backdrop', 'mm-backdrop-about', 'New to AI tasking? We can help you onboard.', 'You create and verify your own account.', 'Ask Middlemen about signup' ],
   '/account-owners': ['How we vet a request', 'mm-backdrop-owners', 'No login handover', 'Get live guidance on AI tasks', 'screen sharing', 'We don’t take remote control', 'id="coaching-pricing"', '$59<!-- --> USD', '$79<!-- --> USD', 'minutes for one project', 'mm-service-coaching', 'mm-service-signup', 'id="signup-help"', 'Get Outlier and other signup help on Telegram', 'You create and verify your own account.'],
-  '/taskers': ['AI tasking for disabled and neurodivergent reviewers', 'mm-backdrop-remote', 'Simulator coming soon'],
-  '/accessibility': ['mm-backdrop-accessibility'],
+  '/taskers': ['AI tasking for disabled and neurodivergent reviewers', 'mm-backdrop-remote', 'Simulator coming soon', 'Read the rule. Check the AI answer.', 'middlemen-simulator-case.webp', 'middlemen-simulator-feedback.webp'],
+  '/accessibility': ['mm-backdrop-accessibility', 'Clear instructions. Time to read them.', 'middlemen-simulator-mobile.webp'],
   '/catalogue': ['mm-backdrop-catalogue'], '/pricing': [], '/trust-safety': ['mm-backdrop-trust', 'href="/ai-teams#data"'], '/ratings': [],
 };
 (async () => {
@@ -20,6 +20,9 @@ const pages = {
     const html = await result.text();
     for (const value of ['href="https://t.me/MiddlemenHub"', 'href="mailto:Middlemenai01@gmail.com"', ...required]) {
       assert(html.includes(value), page + ' missing ' + value);
+    }
+    if (page === '/about') {
+      assert(/href="https:\/\/t\.me\/MiddlemenHub"[^>]*>Ask Middlemen about signup<\/a>/.test(html), 'About signup opens Middlemen Telegram');
     }
     if (page === '/account-owners') {
       assert(!html.includes('$150<!-- --> USD'), 'old coaching price still present');
@@ -49,7 +52,7 @@ const pages = {
   for (const p of ['/api/account', '/api/assessment']) {
     assert.equal((await request(p, {method:'POST', body:'not a form'})).status, 404, p);
   }
-  for (const file of ['middlemen-task-review.webp', 'middlemen-remote-work.webp', 'middlemen-live-coaching.webp', 'middlemen-first-application.webp', 'middlemen-team-pilot.webp', ...['owners','about','accessibility','catalogue','trust'].map(name => 'middlemen-hero-' + name + '.webp')]) {
+  for (const file of ['middlemen-task-review.webp', 'middlemen-remote-work.webp', 'middlemen-live-coaching.webp', 'middlemen-first-application.webp', 'middlemen-team-pilot.webp', ...['case','feedback','mobile','coaching-bg','access-bg'].map(name => 'middlemen-simulator-' + name + '.webp'), ...['owners','about','accessibility','catalogue','trust'].map(name => 'middlemen-hero-' + name + '.webp')]) {
     const image = await request('/images/' + file);
     assert.equal(image.status, 200);
     assert.equal(image.headers.get('content-type'), 'image/webp');
