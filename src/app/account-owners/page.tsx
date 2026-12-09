@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { FinalCta, PageHero, Section, Steps } from "@/components/ui";
-import { TaskingPhoto } from "@/components/TaskingPhoto";
-import { photos, site } from "@/config/site";
+import { FinalCta, Section, Steps } from "@/components/ui";
+import { TaskingBackdrop } from "@/components/TaskingBackdrop";
+import { site } from "@/config/site";
 import { vettingSteps } from "@/config/tasking";
 import { pageMeta } from "@/lib/seo";
 
@@ -14,14 +14,13 @@ export const metadata = pageMeta({
 export default function AccountOwners() {
   return (
     <>
-      <PageHero eyebrow="For account owners" title="Can someone help with your AI tasks?"
-        subhead="It depends on your platform. Middlemen vets the request and tells you whether a reviewer can help and how to arrange it."
-        media={<TaskingPhoto {...photos.reviewDesk} priority caption="A reviewer checks material across two screens." />}>
+      <TaskingBackdrop image="review" eyebrow="For account owners" title="Can someone help with your AI tasks?"
+        description="It depends on your platform. Middlemen vets the request and tells you whether a reviewer can help and how to arrange it.">
         <div className="flex flex-wrap gap-3">
-          <a className="btn-accent" href={site.telegram.hub}>Chat on Telegram</a>
-          <Link href="#vetting" className="btn-secondary">See what we check</Link>
+          <a className="mm-hero-primary" href={site.telegram.hub}>Chat on Telegram</a>
+          <Link href="#vetting" className="mm-hero-telegram">See what we check</Link>
         </div>
-      </PageHero>
+      </TaskingBackdrop>
       <Section id="vetting" title="How we vet a request">
         <Steps steps={vettingSteps.map(({ title, body }) => ({ title, body }))} />
       </Section>

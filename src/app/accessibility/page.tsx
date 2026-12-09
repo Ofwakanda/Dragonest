@@ -1,7 +1,7 @@
-import { TaskingPhoto } from "@/components/TaskingPhoto";
+import { TaskingBackdrop } from "@/components/TaskingBackdrop";
 import { Captions, Clock, Keyboard, Mail, ScrollText } from "lucide-react";
-import { FeatureGrid, PageHero, Section } from "@/components/ui";
-import { photos, site } from "@/config/site";
+import { FeatureGrid, Section } from "@/components/ui";
+import { site } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -13,11 +13,10 @@ export const metadata = pageMeta({
 export default function AccessibilityPage() {
   return (
     <>
-      <PageHero eyebrow="Accessibility" title="AI review work should be accessible"
-        subhead="Disabled and neurodivergent reviewers bring expertise to this work. Tell us what would help you review, practice, or get in touch. You don’t need to share a diagnosis."
-        media={<TaskingPhoto {...photos.accessTools} priority caption="An AI review setup with alternative input tools." />}>
-        <a href={`mailto:${site.email.access}`} className="btn-accent inline-flex items-center gap-2"><Mail aria-hidden="true" className="h-4 w-4" /> Email accessibility support</a>
-      </PageHero>
+      <TaskingBackdrop image="remote" eyebrow="Accessibility" title="AI review work should be accessible"
+        description="Disabled and neurodivergent reviewers bring expertise to this work. Tell us what would help you review, practice, or get in touch. You don’t need to share a diagnosis.">
+        <a href={`mailto:${site.email.access}`} className="mm-hero-primary inline-flex items-center gap-2"><Mail aria-hidden="true" className="h-4 w-4" /> Email accessibility support</a>
+      </TaskingBackdrop>
       <Section id="support" title="Ways we can discuss supporting you" intro="What works depends on the project and the platform’s tools. We’ll explain what we can support before you start.">
         <FeatureGrid items={[
           { icon: Keyboard, title: "Keyboard or screen reader", body: "Tell us which device or assistive technology you use so we can check whether it works with the task interface." },

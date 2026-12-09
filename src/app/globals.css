@@ -279,10 +279,32 @@ body {
 .mm-work-photo figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .8rem;padding:.75rem 1rem;color:#eef3e8;font-size:.875rem;border-top:1px solid #51644e}
 .mm-work-photo figcaption span {color:#bac9b7}
 
-/* Show tasking photos as real page content, including on narrow screens. */
-.mm-tasking-photo { display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:cover; }
-.mm-landing-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,4.5rem); }
-.mm-landing-title { max-width:13ch; font-size:clamp(2.45rem,5.3vw,5.1rem); }
-@media(max-width:870px) {
-  .mm-landing-grid { grid-template-columns:minmax(0,1fr); padding-block:2rem 2.5rem; }
+
+/* Photography is decorative; every heading, link and explanation is real text. */
+.mm-backdrop-review { --mm-task-photo:url("/images/middlemen-task-review.webp"); --mm-task-focus:64% 42%; }
+.mm-backdrop-remote { --mm-task-photo:url("/images/middlemen-remote-work.webp"); --mm-task-focus:58% 48%; }
+.mm-tasking-backdrop {
+  background-color:#111a15;
+  background-image:linear-gradient(90deg, rgba(9,16,13,.98) 0%, rgba(9,16,13,.91) 37%, rgba(9,16,13,.58) 62%, rgba(9,16,13,.14) 100%), var(--mm-task-photo);
+  background-size:cover; background-position:var(--mm-task-focus); border-bottom:1px solid #354638;
+  display:grid; align-items:center; min-height:28rem; padding-block:clamp(3rem,6.7vw,6rem);
+  color:#f4f6ef;
+}
+.mm-backdrop-home {min-height:clamp(32rem,48vw,43rem);}
+.mm-backdrop-content {display:grid; justify-items:start; gap:1rem; max-width:37rem;}
+.mm-backdrop-content .mm-landing-title {max-width:15ch; font-size:clamp(2.4rem,5.1vw,5.1rem);}
+.mm-backdrop-content .mm-landing-summary {max-width:39ch;}
+.mm-backdrop-actions {display:grid; gap:1rem; justify-items:start;}
+.mm-tasking-panel {
+  background:#152019 linear-gradient(90deg,rgba(10,17,14,.96),rgba(10,17,14,.83) 55%,rgba(10,17,14,.26));
+  background-image:linear-gradient(90deg,rgba(10,17,14,.98),rgba(10,17,14,.83) 55%,rgba(10,17,14,.26)),url("/images/middlemen-remote-work.webp");
+  background-size:cover; background-position:center 55%; border-radius:1rem; padding:clamp(1.25rem,5vw,3.5rem);
+}
+.mm-tasking-panel-copy {max-width:39rem;color:#eff3ee;}
+.mm-tasking-panel-copy a {color:#e4f4ca;text-decoration:underline;text-underline-offset:.22em;}
+.mm-tasking-panel-copy a:hover {color:#fff;}
+@media(max-width:760px) {
+  .mm-tasking-backdrop {min-height:29rem;align-items:end;background-position:60% center;
+    background-image:linear-gradient(180deg,rgba(9,16,13,.35),rgba(9,16,13,.86) 28%,rgba(9,16,13,.96) 75%,rgba(9,16,13,.99)), var(--mm-task-photo);}
+  .mm-tasking-panel {background-image:linear-gradient(135deg,rgba(10,17,14,.94),rgba(10,17,14,.85)),url("/images/middlemen-remote-work.webp");}
 }
