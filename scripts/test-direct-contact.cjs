@@ -4,9 +4,9 @@ const base = new URL(process.argv[2] || 'http://127.0.0.1:3000');
 assert(['localhost', '127.0.0.1'].includes(base.hostname));
 const request = (p, options) => fetch(new URL(p, base), options);
 const pages = {
-  '/': ['AI tasking that includes disabled reviewers.', 'mm-tasking-backdrop', 'mm-backdrop-review', 'Simulator coming soon', 'mm-flow-vetting', 'mm-flow-access', 'mm-flow-review', 'mm-flow-labels', 'mm-flow-test', 'Our AI taskers in Austria, Canada, and the UK are ready to help with work your platform permits.' ],
+  '/': ['AI tasking that includes disabled reviewers.', 'mm-tasking-backdrop', 'mm-backdrop-review', 'Simulator coming soon', 'mm-flow-vetting', 'mm-flow-access', 'mm-flow-review', 'mm-flow-labels', 'mm-flow-test', 'Taskers based in Austria, Canada, and the UK are ready to guide you.' ],
   '/about': ['Making room for disabled reviewers', 'mm-tasking-backdrop', 'mm-backdrop-about' ],
-  '/account-owners': ['How we vet a request', 'mm-backdrop-owners', 'No login handover'],
+  '/account-owners': ['How we vet a request', 'mm-backdrop-owners', 'No login handover', 'Get live guidance on AI tasks', 'screen sharing', 'We don’t take remote control'],
   '/taskers': ['AI tasking for disabled and neurodivergent reviewers', 'mm-backdrop-remote', 'Simulator coming soon'],
   '/accessibility': ['mm-backdrop-accessibility'],
   '/catalogue': ['mm-backdrop-catalogue'], '/pricing': [], '/trust-safety': ['mm-backdrop-trust'], '/ratings': [],

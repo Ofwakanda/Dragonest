@@ -6,16 +6,16 @@ import { vettingSteps } from "@/config/tasking";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "For Account Owners | What Your Platform Allows",
-  description: "Ask Middlemen whether your AI tasking platform allows help from an outside reviewer. We check the rules and tell you what is permitted.",
+  title: "Live AI Task Guidance for Account Owners",
+  description: "Get live AI task guidance over a voice call, with optional screen sharing where allowed. You stay in control and do the work yourself.",
   path: "/account-owners",
 });
 
 export default function AccountOwners() {
   return (
     <>
-      <TaskingBackdrop image="owners" eyebrow="For account owners" title="Can someone help with your AI tasks?"
-        description="It depends on your platform. Middlemen vets the request and tells you whether a reviewer can help and how to arrange it.">
+      <TaskingBackdrop image="owners" eyebrow="For account owners" title="Get live guidance on AI tasks"
+        description="Talk through the task with a guide on a voice call. If the platform permits screen sharing and you choose to share, we can explain what you’re seeing while you work.">
         <div className="flex flex-wrap gap-3">
           <a className="mm-hero-primary" href={site.telegram.hub}>Chat on Telegram</a>
           <Link href="#vetting" className="mm-hero-telegram">See what we check</Link>
@@ -25,7 +25,7 @@ export default function AccountOwners() {
         <Steps steps={vettingSteps.map(({ title, body }) => ({ title, body }))} />
       </Section>
       <Section id="approved-access" tone="tint" title="No login handover">
-        <p className="max-w-3xl text-muted">Where the platform permits outside help, we only proceed using a method it authorizes, such as a named team invitation. We don’t use your sign-in, handle individual assessments, or proceed if permission is unclear.</p>
+        <p className="max-w-3xl text-muted">You decide what to share and can stop sharing at any time. Keep passwords, verification codes, and private account details off-screen. We don’t take remote control, use your login, complete tasks for you, or help with individual assessments.</p>
       </Section>
       <FinalCta title="Ask our team" body="Start with the name of your platform and the kind of work. No form or private account details." primary={{ href: site.telegram.hub, label: "Chat on Telegram" }} secondary={{ href: `mailto:${site.email.hello}`, label: "Email Middlemen" }} />
     </>

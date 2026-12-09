@@ -18,15 +18,15 @@ export default function Home() {
     <>
       <TaskingBackdrop main eyebrow="Middlemen · Disability-inclusive tasking"
         title="AI tasking that includes disabled reviewers."
-        description="Need help with AI tasks? We check if your platform allows a reviewer to help and tell you what’s possible before anyone starts.">
+        description="Learn how to do AI tasks with live guidance over a voice call. If your platform allows it, you can choose to share your screen so we can walk you through the steps.">
         <div className="flex flex-wrap items-center gap-3">
           <a href={site.telegram.hub} className="mm-hero-primary"><Send className="h-4 w-4" aria-hidden="true" /> Chat on Telegram</a>
           <a href={`mailto:${site.email.hello}`} className="mm-hero-telegram"><Mail className="h-4 w-4" aria-hidden="true" /> Email us</a>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-[#e8f0e4]">
-          Our AI taskers in Austria, Canada, and the UK are ready to help with work your platform permits.
+          Taskers based in Austria, Canada, and the UK are ready to guide you. You stay in control of your account and do the work yourself.
         </p>
-        <Link href="/account-owners" className="mm-hero-email inline-flex items-center gap-2 text-sm">See how platform vetting works <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        <Link href="/account-owners" className="mm-hero-email inline-flex items-center gap-2 text-sm">See how live guidance works <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </TaskingBackdrop>
       <Section id="how" eyebrow="For account owners" title="We check first. You decide what happens next.">
         <div className="mm-flow-vetting"><div className="grid gap-4 md:grid-cols-3">{vettingSteps.map(({ icon: Icon, title, body }, index) => (
