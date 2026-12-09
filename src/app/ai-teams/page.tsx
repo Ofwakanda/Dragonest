@@ -12,7 +12,15 @@ export const metadata = pageMeta({
   path: "/ai-teams",
 });
 
+const dataControls = [
+  { title: "Mutual NDA before confidential data", body: "We sign a mutual non-disclosure agreement with you before either side shares confidential material. If the work involves personal data, we check whether a data processing agreement (DPA) and transfer terms are needed and put them in place before access." },
+  { title: "Named, limited reviewer access", body: "We agree who can see the data and from which countries. Only approved reviewers get access to what they need, using individual accounts and confidentiality commitments. No shared logins." },
+  { title: "An approved workspace", body: "We agree on transfer and storage methods before any data moves. We can scope work inside your own workspace. No unapproved downloads, screenshots, or uploads to external AI tools. We don’t reuse your data to train models without written permission." },
+  { title: "Close access and handle incidents", body: "Before work starts, we agree how to remove access, return or delete files, and confirm completion. We also name an incident contact and agree how quickly to notify you of a suspected data incident." },
+];
+
 const questions = [
+  { q: "Do you sign an NDA before a pilot?", a: "Yes. We can start with a brief or fictional sample. Before sharing confidential material, both sides sign a mutual NDA. If personal data is in scope, we agree any required data processing and transfer terms separately." },
   { q: "Can you review more than chatbot answers?", a: "Yes. We can discuss text, image, audio or video tasks and workflows that take actions. We confirm language, subject expertise and reviewer capacity before we quote." },
   { q: "Can you work in our tools?", a: "We can scope work in an approved workspace with named access, or review a redacted export. We agree on access and deliverables before project data moves." },
   { q: "Can you source data as well as label it?", a: "Describe the languages, media and audience you need. We’ll assess coverage, consent, permitted uses and what we can actually deliver before accepting the project." },
@@ -26,7 +34,7 @@ export default function AiTeamsPage() {
         description="Get clear evidence of where your model, dataset or workflow gets things right and where it fails. Start with a small, scoped pilot.">
         <div className="flex flex-wrap gap-3">
           <Link href="#team-contact" className="mm-hero-primary">Scope a pilot <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-          <Link href="#quality" className="mm-hero-telegram">See how we check quality</Link>
+          <Link href="#data" className="mm-hero-telegram">Review security &amp; NDA</Link>
         </div>
       </TaskingBackdrop>
       <PathNav audience="teams" />
@@ -46,11 +54,15 @@ export default function AiTeamsPage() {
         ]} />
         <Link href="/ratings#scorecards" className="link mt-5 inline-block">View a fictional example scorecard</Link>
       </Section>
-      <Section id="data" eyebrow="Data handling" title="Start with a brief, not your raw data">
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="card"><h3 className="font-semibold">Scope access</h3><p className="mt-2 text-muted">Agree on tools, named access, reviewer locations and what each reviewer can see. Don’t send account credentials.</p></div>
-          <div className="card"><h3 className="font-semibold">Agree on permission</h3><p className="mt-2 text-muted">Confirm the right to use the data. Discuss confidentiality, data processing terms and transfer restrictions before sharing real records.</p></div>
-          <div className="card"><h3 className="font-semibold">Plan the handover</h3><p className="mt-2 text-muted">Confirm the delivery format, retention, deletion and who to contact if there’s a problem.</p></div>
+      <Section id="data" eyebrow="Security, NDA & data handling" title="Agree the safeguards before any data moves"
+        intro="Start with a non-confidential brief or a fictional sample. Send no sensitive files over Telegram or email. We only accept work if we can meet the agreed safeguards.">
+        <div className="grid gap-4 md:grid-cols-2">
+          {dataControls.map(({ title, body }) => (
+            <article className="card" key={title}>
+              <h3 className="font-semibold">{title}</h3>
+              <p className="mt-2 text-muted">{body}</p>
+            </article>
+          ))}
         </div>
         <Link href="/trust-safety" className="link mt-5 inline-block">Read Trust &amp; Safety</Link>
       </Section>
@@ -73,7 +85,7 @@ export default function AiTeamsPage() {
         </div>
       </Section>
       <Section id="team-contact" tone="tint" eyebrow="Direct contact" title="Tell us what you want evaluated"
-        intro="Start with the goal, type of data, rough volume and deadline. If you have an example, keep it fictional or redacted until we’ve agreed how to handle project data.">
+        intro="Start with the goal, type of data, rough volume and deadline. Please don’t attach confidential or personal data. We’ll agree on the NDA and an approved way to share files before requesting them.">
         <div className="flex flex-wrap gap-3">
           <a className="btn-accent" href={site.telegram.hub}>Scope a pilot on Telegram</a>
           <a className="mm-header-contact" href={`mailto:${site.email.hello}?subject=AI%20teams%20pilot`}>Email the team</a>

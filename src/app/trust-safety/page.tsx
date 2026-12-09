@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/config/site";
 import { FinalCta, Section } from "@/components/ui";
 import { TaskingBackdrop } from "@/components/TaskingBackdrop";
@@ -15,6 +16,10 @@ export default function TrustSafety() {
           <article className="card"><h3 className="font-semibold">Agree access with the client</h3><p className="mt-2 text-muted">Confirm who needs access, what they can see, and how access will be removed when the work ends.</p></article>
           <article className="card"><h3 className="font-semibold">Never send your login</h3><p className="mt-2 text-muted">We do not ask for passwords, verification codes, or active sessions. Reviewers must use their own approved sign-in.</p></article>
         </div>
+      </Section>
+      <Section id="ai-team-security" tone="tint" title="Handling data for AI teams">
+        <p className="max-w-3xl text-muted">For buyer projects, we agree on a mutual NDA before receiving confidential material. The project also needs an agreed plan for reviewer access, approved tools, data retention and incident notification.</p>
+        <Link href="/ai-teams#data" className="link mt-4 inline-block">See the buyer security and NDA requirements</Link>
       </Section>
       <FinalCta title="Contact Middlemen" body="Reach us directly by Telegram or email." primary={{ href: site.telegram.hub, label: "Chat on Telegram" }} secondary={{ href: `mailto:${site.email.hello}`, label: "Email Middlemen" }} />
     </>

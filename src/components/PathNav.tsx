@@ -11,7 +11,7 @@ const paths = {
   teams: [
     { href: "/ai-teams#services", label: "Services" },
     { href: "/ai-teams#quality", label: "Quality & samples" },
-    { href: "/ai-teams#data", label: "Data handling" },
+    { href: "/ai-teams#data", label: "Security & NDA" },
     { href: "/ai-teams#pilots", label: "Pilots & pricing" },
     { href: "/ai-teams#questions", label: "FAQ" },
     { href: "/ai-teams#team-contact", label: "Contact" },
