@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FinalCta, Section, Steps } from "@/components/ui";
 import { PathNav } from "@/components/PathNav";
@@ -25,17 +26,22 @@ export default function AccountOwners() {
       <PathNav audience="owners" />
       <Section id="coaching-pricing" eyebrow="One-to-one live coaching" title="Generalist AI task coaching"
         intro="Pick one project. We’ll talk through the guidelines, practice with an allowed example, and leave you with a short checklist.">
-        <div className="mm-service-photo mm-service-coaching">
-          <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
-            {pricing.liveCoaching.map(({ minutes, price }) => (
-              <div key={minutes} className="mm-offer-panel">
-                <p className="text-3xl font-bold">{money(price)} USD</p>
-                <p className="mt-2 font-semibold">{minutes} minutes for one project</p>
-              </div>
-            ))}
+        <div className="mm-service-photo mm-service-coaching mm-coach-stage">
+          <div className="mm-coach-offers">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {pricing.liveCoaching.map(({ minutes, price }) => (
+                <div key={minutes} className="mm-offer-panel">
+                  <p className="text-3xl font-bold">{money(price)} USD</p>
+                  <p className="mt-2 font-semibold">{minutes} minutes for one project</p>
+                </div>
+              ))}
+            </div>
+            <p className="mm-service-note">Voice coaching with optional screen sharing where your platform permits it. You stay in control and do the work yourself.</p>
+            <a className="mm-hero-primary mt-5 inline-flex" href={site.telegram.hub}>Ask about a coaching session on Telegram</a>
           </div>
-          <p className="mm-service-note">Voice coaching with optional screen sharing where your platform permits it. You stay in control and do the work yourself.</p>
-          <a className="mm-hero-primary mt-5 inline-flex" href={site.telegram.hub}>Ask about a coaching session on Telegram</a>
+          <Image className="mm-coach-character" src="/images/middlemen-3d-coach.webp"
+            width={760} height={1140} unoptimized
+            alt="A 3D illustration of a coach wearing a shirt that reads AI Training." />
         </div>
       </Section>
       <Section id="signup-help" tone="tint" eyebrow="New to AI tasking?" title="No AI tasking account? Get help applying today."

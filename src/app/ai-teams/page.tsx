@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, AudioLines, Bot, CheckSquare, Tags } from "lucide-react";
 import { site } from "@/config/site";
@@ -41,7 +42,14 @@ export default function AiTeamsPage() {
       <Section id="services" eyebrow="What we do" title="Pick what you need checked">
         <FeatureGrid cols={2} items={[
           { icon: Bot, title: "Model evaluation", body: "Compare model answers, check facts and instructions, and record evidence for each decision." },
-          { icon: Tags, title: "Data annotation and QA", body: "Label examples, audit existing labels, and flag edge cases or unclear instructions." },
+          { icon: Tags, title: "Data annotation and QA", body: <>
+            <p>Label examples, audit existing labels, and flag edge cases or unclear instructions.</p>
+            <figure className="mm-inline-illustration">
+              <Image src="/images/future/annotation-example.webp" width={1599} height={900} unoptimized
+                alt="Illustration of a reviewer checking boxes drawn around vehicles in an image." />
+              <figcaption>Illustration of an image annotation review.</figcaption>
+            </figure>
+          </> },
           { icon: AudioLines, title: "Multimodal review and data collection", body: "Ask about image, audio or video review, or a defined collection of new examples. We confirm coverage and data rights before committing." },
           { icon: CheckSquare, title: "Agent and workflow testing", body: "Check actions, approvals, handoffs and failure cases in an authorized test environment." },
         ]} />
