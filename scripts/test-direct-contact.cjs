@@ -6,7 +6,7 @@ const request = (p, options) => fetch(new URL(p, base), options);
 const pages = {
   '/': ['AI tasking that includes disabled reviewers.', 'mm-tasking-backdrop', 'mm-backdrop-review', 'Simulator coming soon', 'mm-flow-vetting', 'mm-flow-access', 'mm-flow-review', 'mm-flow-labels', 'mm-flow-test', 'Account owner sections', 'Hiring reviewers for an AI team?', 'Taskers based in Austria, Canada, and the UK are ready to guide you.' ],
   '/ai-teams': ['AI team sections', 'Scope a pilot', 'id="services"', 'id="quality"', 'id="data"', 'id="pilots"', 'id="questions"', 'id="team-contact"', 'View a fictional example scorecard', 'Mutual NDA before confidential data', 'data processing agreement', 'Named, limited reviewer access', 'No unapproved downloads', 'suspected data incident'],
-  '/training': ['Training Simulator', 'AI Task Training Course', 'Response Review &amp; Evidence', 'Professional Workflow Demonstration', 'Published pay example'],
+  '/training': ['Training Simulator', 'AI Task Training Course', 'Response Review &amp; Evidence', 'Professional Workflow Demonstration', 'Published listing rate'],
   '/about': ['Making room for disabled reviewers', 'mm-tasking-backdrop', 'mm-backdrop-about' ],
   '/account-owners': ['How we vet a request', 'mm-backdrop-owners', 'No login handover', 'Get live guidance on AI tasks', 'screen sharing', 'We don’t take remote control'],
   '/taskers': ['AI tasking for disabled and neurodivergent reviewers', 'mm-backdrop-remote', 'Simulator coming soon'],
@@ -23,8 +23,9 @@ const pages = {
     }
     if (page === '/training') {
       assert.equal((html.match(/>Coming Soon<\/span>/g) || []).length, 9, 'two training products and seven skills');
-      assert.equal((html.match(/>Published pay example<\/p>/g) || []).length, 7);
+      assert.equal((html.match(/>Published listing rate<\/p>/g) || []).length, 7);
       assert(!/buy now|enroll now|open simulator/i.test(html));
+      assert(!html.includes('The figures are USD examples from published listings'), 'removed training pay paragraph still present');
     }
     if (page === '/') {
       assert(!html.includes('id="project-progress"') && !html.includes('Project progress &amp; evidence'), 'standalone demo still present');

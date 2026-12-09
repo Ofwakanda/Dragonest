@@ -8,7 +8,7 @@ import styles from "./training.module.css";
 
 export const metadata = pageMeta({
   title: "AI Task Training & Practice Simulator | Coming Soon",
-  description: "Preview the seven skills planned for Middlemen’s AI task simulator and main training course. See related roles and example advertised rates.",
+  description: "Preview the seven skills planned for Middlemen’s AI task simulator and main training course. See related roles and advertised rates.",
   path: "/training",
 });
 
@@ -48,7 +48,7 @@ export default function TrainingPage() {
         id="skills"
         eyebrow="Simulator skills"
         title="Seven skills you’ll practice"
-        intro="Platform links show related work, not acceptance of a Middlemen course or a partnership. The figures are USD examples from published listings checked December 9, 2026, not Middlemen pay or typical earnings. Roles, rates and eligibility vary by project, location, experience and availability. No work or income is guaranteed."
+        intro="Platform links show related work, not acceptance of a Middlemen course or a partnership."
       >
         <div className={styles.grid}>
           {trainingSkills.map((skill, index) => (
@@ -69,7 +69,7 @@ export default function TrainingPage() {
                     <li key={platform.href}><a className="link" href={platform.href}>{platform.name}</a></li>
                   ))}
                 </ul>
-                <p className={styles.kicker}>Published pay example</p>
+                <p className={styles.kicker}>Published listing rate</p>
                 <p>{skill.pay} <a className="link" href={skill.paySource.href}>Source: {skill.paySource.name}</a></p>
               </div>
             </article>
