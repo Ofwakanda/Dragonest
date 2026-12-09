@@ -311,3 +311,25 @@ body {
   .mm-tasking-backdrop {min-height:29rem;align-items:end;background-position:var(--mm-task-focus);
     background-image:linear-gradient(180deg,rgba(9,16,13,.35),rgba(9,16,13,.86) 28%,rgba(9,16,13,.96) 75%,rgba(9,16,13,.99)), var(--mm-task-photo);}
 }
+
+.mm-progress-grid {display:grid; gap:1rem; list-style:none; padding:0; margin:0;}
+.mm-progress-scene {
+  min-height:15rem; display:grid; align-items:end; padding:clamp(1.25rem,3vw,2.25rem);
+  background:#111d18; color:#f0f5ed; border:1px solid #3a4e43; border-radius:1.15rem;
+  background-image:linear-gradient(90deg,#101914 3%,rgba(16,25,20,.95) 25%,rgba(16,25,20,.74) 54%,rgba(16,25,20,.21) 100%),var(--mm-progress-image);
+  background-size:cover; background-position:center;
+}
+.mm-progress-copy {max-width:22rem;}
+.mm-progress-copy h3 {margin:.45rem 0; font-size:clamp(1.2rem,2.4vw,1.75rem); line-height:1.15; font-weight:700;}
+.mm-progress-copy p:not(.mm-progress-number) {color:#e0ebe2; line-height:1.5;}
+.mm-progress-number {font-size:.72rem; font-weight:750; letter-spacing:.12em; color:#c9ed9d;}
+@media (min-width:780px) {
+  .mm-progress-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .mm-progress-scene:first-child {grid-column:1/-1; min-height:21rem; background-position:center 52%;}
+}
+@media (max-width:600px) {
+  .mm-progress-scene {
+    min-height:16rem; background-position:66% center;
+    background-image:linear-gradient(180deg,rgba(16,25,20,.1),rgba(16,25,20,.77) 43%,#101914 79%),var(--mm-progress-image);
+  }
+}
