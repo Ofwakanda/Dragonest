@@ -37,6 +37,7 @@ export const site = {
 
 export const pricing = {
   currency: "USD",
+  liveCoaching: { price: 150, minutes: 60 },
   audit: { price: 0, label: "Account onboarding", unit: "free" },
   onboarding: { percent: 15, flat: 0, label: "Onboarding package" },
   tasking: { percent: 15, label: "Tasking fee" },

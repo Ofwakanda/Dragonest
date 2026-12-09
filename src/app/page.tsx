@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/config/site";
+import { money, pricing, site } from "@/config/site";
 import { vettingSteps } from "@/config/tasking";
 import { ArrowRight, Mail, Send } from "lucide-react";
 import { TaskingBackdrop } from "@/components/TaskingBackdrop";
@@ -27,7 +27,8 @@ export default function Home() {
         <p className="max-w-sm text-sm leading-relaxed text-[#e8f0e4]">
           Taskers based in Austria, Canada, and the UK are ready to guide you. You stay in control of your account and do the work yourself.
         </p>
-        <Link href="/account-owners" className="mm-hero-email inline-flex items-center gap-2 text-sm">See how live guidance works <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        <Link href="/account-owners#coaching-pricing" className="mm-hero-email inline-flex items-center gap-2 text-sm">Live coaching: {money(pricing.liveCoaching.price)} USD for {pricing.liveCoaching.minutes} minutes on one project <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        <Link href="/account-owners#signup-help" className="mm-hero-email inline-flex items-center gap-2 text-sm">No account yet? Get signup help <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         <Link href="/ai-teams" className="mm-hero-email inline-flex items-center gap-2 text-sm">Hiring reviewers for an AI team? <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </TaskingBackdrop>
       <PathNav audience="owners" />

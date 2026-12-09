@@ -1,8 +1,11 @@
 import Link from "next/link";
+import { site } from "@/config/site";
 
 const paths = {
   owners: [
     { href: "/#how", label: "How coaching works" },
+    { href: "/account-owners#coaching-pricing", label: "Coaching pricing" },
+    { href: site.telegram.hub, label: "Outlier & other signup help on Telegram" },
     { href: "/account-owners#approved-access", label: "Account privacy" },
     { href: "/accessibility", label: "Accessibility" },
     { href: "/training", label: "Course & simulator" },

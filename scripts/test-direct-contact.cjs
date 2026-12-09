@@ -4,11 +4,11 @@ const base = new URL(process.argv[2] || 'http://127.0.0.1:3000');
 assert(['localhost', '127.0.0.1'].includes(base.hostname));
 const request = (p, options) => fetch(new URL(p, base), options);
 const pages = {
-  '/': ['AI tasking that includes disabled reviewers.', 'mm-tasking-backdrop', 'mm-backdrop-review', 'Simulator coming soon', 'mm-flow-vetting', 'mm-flow-access', 'mm-flow-review', 'mm-flow-labels', 'mm-flow-test', 'Account owner sections', 'Hiring reviewers for an AI team?', 'Taskers based in Austria, Canada, and the UK are ready to guide you.' ],
+  '/': ['AI tasking that includes disabled reviewers.', 'mm-tasking-backdrop', 'mm-backdrop-review', 'Simulator coming soon', 'mm-flow-vetting', 'mm-flow-access', 'mm-flow-review', 'mm-flow-labels', 'mm-flow-test', 'Account owner sections', 'Hiring reviewers for an AI team?', 'No account yet? Get signup help', 'href="/account-owners#coaching-pricing"', 'Taskers based in Austria, Canada, and the UK are ready to guide you.' ],
   '/ai-teams': ['AI team sections', 'Scope a pilot', 'id="services"', 'id="quality"', 'id="data"', 'id="pilots"', 'id="questions"', 'id="team-contact"', 'View a fictional example scorecard', 'Mutual NDA before confidential data', 'data processing agreement', 'Named, limited reviewer access', 'No unapproved downloads', 'suspected data incident'],
   '/training': ['Training Simulator', 'AI Task Training Course', 'Response Review &amp; Evidence', 'Professional Workflow Demonstration', 'Published listing rate'],
   '/about': ['Making room for disabled reviewers', 'mm-tasking-backdrop', 'mm-backdrop-about' ],
-  '/account-owners': ['How we vet a request', 'mm-backdrop-owners', 'No login handover', 'Get live guidance on AI tasks', 'screen sharing', 'We don’t take remote control'],
+  '/account-owners': ['How we vet a request', 'mm-backdrop-owners', 'No login handover', 'Get live guidance on AI tasks', 'screen sharing', 'We don’t take remote control', 'id="coaching-pricing"', '$150<!-- --> USD', 'minutes for one project', 'id="signup-help"', 'Get Outlier and other signup help on Telegram', 'You create and verify your own account.'],
   '/taskers': ['AI tasking for disabled and neurodivergent reviewers', 'mm-backdrop-remote', 'Simulator coming soon'],
   '/accessibility': ['mm-backdrop-accessibility'],
   '/catalogue': ['mm-backdrop-catalogue'], '/pricing': [], '/trust-safety': ['mm-backdrop-trust', 'href="/ai-teams#data"'], '/ratings': [],
@@ -20,6 +20,9 @@ const pages = {
     const html = await result.text();
     for (const value of ['href="https://t.me/MiddlemenHub"', 'href="mailto:Middlemenai01@gmail.com"', ...required]) {
       assert(html.includes(value), page + ' missing ' + value);
+    }
+    if (page === '/account-owners') {
+      assert(/href="https:\/\/t\.me\/MiddlemenHub"[^>]*>Get Outlier and other signup help on Telegram<\/a>/.test(html), 'signup help goes straight to Middlemen Telegram');
     }
     if (page === '/training') {
       assert.equal((html.match(/>Coming Soon<\/span>/g) || []).length, 9, 'two training products and seven skills');
