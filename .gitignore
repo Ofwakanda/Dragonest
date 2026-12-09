@@ -5,3 +5,8 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 raw_screenshots/
+
+# Cloudflare Workers build output
+.open-next/
+.wrangler/
+.dev.vars*

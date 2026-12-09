@@ -1,30 +1,24 @@
-name: Deploy to Cloudflare Workers
+name: Validate Cloudflare Worker build
 
+# Production builds and deploys are managed by the connected Cloudflare Worker.
 on:
-  push:
-    branches:
-      - main
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
+  validate:
     runs-on: ubuntu-latest
-    name: Build & Deploy
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build
-        run: npm run build
-
-      - name: Deploy to Cloudflare Workers
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:worker
+      - run: npx --no-install wrangler deploy --dry-run
