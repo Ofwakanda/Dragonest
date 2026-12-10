@@ -31,7 +31,6 @@ export default async function LegalDoc({ params }: { params: Promise<{ slug: str
         <article className="prose-legal max-w-prose">
           <h1 className="text-4xl">{doc.title}</h1>
           <p className="!mt-3 text-muted">Last updated {site.lastUpdated}</p>
-          <p className="rounded-control border border-warn bg-warn-soft p-3 !text-warn">Template for review. This document is not legal advice and must be reviewed by a qualified lawyer before use.</p>
           {legal[slug].body}
         </article>
         <aside aria-label="Other legal documents">
